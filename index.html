@@ -7,185 +7,233 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0b0e14;
-            --bg-card: #151a24;
-            --bg-elevated: #1e2533;
+            --bg-asphalt: #0a0c10;
+            --bg-carbon: #131720;
+            --bg-panel: #1a202c;
             --f1-red: #e10600;
-            --f1-cyan: #00d2be;
+            --f1-teal: #00d2be;
             --f1-gold: #ffd700;
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-main);
+            background-color: var(--bg-asphalt);
             background-image:
-                radial-gradient(circle at 15% 0%, rgba(225, 6, 0, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 5%, rgba(0, 210, 190, 0.10) 0%, transparent 45%),
-                linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%);
-            background-size: 100% 100%, 100% 100%, 14px 14px, 14px 14px;
+                radial-gradient(circle at 12% 0%, rgba(225, 6, 0, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 88% 4%, rgba(0, 210, 190, 0.12) 0%, transparent 42%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
             color: #f8fafc;
             min-height: 100vh;
             overflow-x: hidden;
         }
-        .font-f1 { font-family: 'Chakra Petch', sans-serif; letter-spacing: 0.03em; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .card-carbon {
-            background: rgba(21, 26, 36, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        .font-f1 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.04em;
         }
-        .btn-touch {
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carbon-panel {
+            background: linear-gradient(165deg, rgba(24, 30, 42, 0.96) 0%, rgba(15, 19, 27, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .kerb-stripe {
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e10600 0px,
+                #e10600 18px,
+                #ffffff 18px,
+                #ffffff 36px
+            );
+        }
+        .btn-press {
             min-height: 44px;
-            transition: transform 0.12s ease, filter 0.15s ease;
+            transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s ease;
         }
-        .btn-touch:active { transform: scale(0.97); }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.45; }
+        .btn-press:active {
+            transform: scale(0.96);
         }
-        .sync-pulse { animation: pulseGlow 1.5s infinite; }
+        @keyframes pulseBeacon {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+        .beacon-sync {
+            animation: pulseBeacon 1.3s infinite ease-in-out;
+        }
+        @keyframes trophyPop {
+            0% { transform: scale(0.85) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop {
+            animation: trophyPop 0.22s ease-out forwards;
+        }
     </style>
 </head>
-<body class="pb-20">
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-3 right-3 left-3 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<body class="pb-24">
+    <!-- Floating Toast Notifications -->
+    <div id="toast-stack" class="fixed top-3 right-3 left-3 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Main App Shell -->
+    <!-- Main Container -->
     <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5">
-        <!-- Top Telemetry Header -->
-        <header class="card-carbon p-3.5 sm:p-5 mb-3.5 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#e10600] via-[#ff8000] to-[#00d2be]"></div>
-
-            <!-- Row 1: Brand + Cloud Sync Indicator + Language Switcher -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#e10600] to-[#8f0400] border border-red-400/50 flex items-center justify-center text-xl shadow-lg shadow-red-600/30">
-                        🏎️
+        <!-- TELEMETRY COMMAND HEADER -->
+        <header class="carbon-panel overflow-hidden mb-3.5">
+            <div class="kerb-stripe"></div>
+            <div class="p-3.5 sm:p-5">
+                <!-- Top Row: Brand Title + Live Firebase Cloud Status + Backup + Language -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 mb-3.5 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#e10600] to-[#7f0300] border border-red-400/50 flex items-center justify-center shadow-lg shadow-red-600/30 shrink-0">
+                            <svg viewBox="0 0 40 40" class="w-7 h-7">
+                                <path d="M5 24 L13 15 L29 15 L36 22 L36 26 L5 26 Z" fill="#ffffff"/>
+                                <circle cx="12" cy="27" r="4.5" fill="#0a0c10" stroke="#ffd700" stroke-width="2"/>
+                                <circle cx="29" cy="27" r="4.5" fill="#0a0c10" stroke="#ffd700" stroke-width="2"/>
+                                <path d="M16 15 L21 10 L27 15 Z" fill="#ffd700"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#e10600]/20 border border-[#e10600]/40 text-red-300 font-bold">FIA TELEMETRY</span>
+                                <span id="header-date-badge" class="text-[11px] font-mono text-slate-400"></span>
+                            </div>
+                            <h1 id="ui-app-title" class="font-f1 text-sm sm:text-lg font-black uppercase tracking-wider text-white mt-0.5">
+                                ГОНОЧНАЯ АКАДЕМИЯ F1
+                            </h1>
+                        </div>
                     </div>
-                    <div>
-                        <h1 id="ui-brand" class="font-f1 text-base sm:text-lg font-bold italic uppercase tracking-wider text-white leading-tight">
-                            ГОНОЧНАЯ АКАДЕМИЯ F1
-                        </h1>
-                        <div class="flex items-center gap-2 mt-0.5">
-                            <button type="button" onclick="forceCloudPull()" id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/90 border border-white/15 text-emerald-400 hover:border-emerald-400/50">
-                                <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span id="cloud-status-text">Облако • --:--</span>
-                                <span class="text-slate-400">🔄</span>
-                            </button>
-                            <button type="button" onclick="openBackupModal()" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/90 border border-white/15 text-slate-300 hover:text-white" title="Backup / JSON">
-                                📋
-                            </button>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Live Firebase Cloud Pill -->
+                        <button type="button" onclick="forceCloudRefresh()" id="cloud-pill-btn"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-mono font-bold hover:border-emerald-400 transition">
+                            <span id="cloud-beacon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="cloud-label">Облако • --:--</span>
+                            <span class="text-slate-400">🔄</span>
+                        </button>
+
+                        <!-- Manual Code / Backup Modal Button -->
+                        <button type="button" onclick="openSyncBackupModal()"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-slate-200 hover:text-white text-xs font-mono font-bold"
+                            title="Резервный код / JSON">
+                            📲 Sync
+                        </button>
+
+                        <!-- Trilingual Switcher (Stored per device so mom & kids can pick own lang) -->
+                        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-white/10">
+                            <button type="button" onclick="changeDeviceLanguage('ru')" id="btn-lang-ru" class="px-2 py-1 rounded-lg text-xs font-mono font-bold transition">RU</button>
+                            <button type="button" onclick="changeDeviceLanguage('tr')" id="btn-lang-tr" class="px-2 py-1 rounded-lg text-xs font-mono font-bold transition">TR</button>
+                            <button type="button" onclick="changeDeviceLanguage('en')" id="btn-lang-en" class="px-2 py-1 rounded-lg text-xs font-mono font-bold transition">EN</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Per-Device Language Switcher (stored separately per phone) -->
-                <div class="flex items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-white/10">
-                    <button type="button" onclick="setDeviceLang('ru')" id="lang-btn-ru" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition">🇷🇺 RU</button>
-                    <button type="button" onclick="setDeviceLang('tr')" id="lang-btn-tr" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition">🇹🇷 TR</button>
-                    <button type="button" onclick="setDeviceLang('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition">🇬🇧 EN</button>
+                <!-- Second Row: Driver Selector Cards + Active Driver HUD -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div id="pilot-cards-bar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                    <div id="pilot-telemetry-hud" class="bg-slate-950/85 border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between sm:justify-end gap-3.5"></div>
                 </div>
-            </div>
-
-            <!-- Row 2: Pilot Switcher + Active Pilot Telemetry HUD -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div id="pilot-switcher-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
-
-                <!-- Active Pilot Stats -->
-                <div id="active-pilot-hud" class="flex items-center justify-between sm:justify-end gap-2.5 bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2"></div>
             </div>
         </header>
 
-        <!-- Horizontal Scrollable Navigation Tabs -->
-        <nav id="main-nav-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3.5"></nav>
+        <!-- HORIZONTAL RACING TABS -->
+        <nav id="tabs-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3.5"></nav>
 
-        <!-- Dynamic Tab Content Mount -->
-        <main id="tab-content-mount"></main>
+        <!-- MAIN WORKSPACE VIEWPORT -->
+        <main id="app-viewport" class="animate-pop"></main>
     </div>
 
-    <!-- Modal Overlay -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden flex items-center justify-center p-3">
-        <div id="modal-box" class="card-carbon w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 sm:p-6 border border-white/20"></div>
+    <!-- MODAL BACKDROP -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden flex items-center justify-center p-3">
+        <div id="modal-card" class="carbon-panel w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 sm:p-6 border border-white/20 animate-pop"></div>
     </div>
 
     <script>
         /* ============================================================================
-           1. CONFIGURATION & DIRECT FIREBASE REALTIME DATABASE REST ENDPOINT
+           1. DIRECT FIREBASE REALTIME DATABASE CONFIGURATION
            ============================================================================ */
-        const FIREBASE_DB_URL = 'https://f1-tracker-40ee5-default-rtdb.firebaseio.com/f1_family_academy.json';
-        const LOCAL_CACHE_KEY = 'f1_academy_v6_cloud_cache';
-        const DEVICE_LANG_KEY = 'f1_academy_device_lang';
-        const DEVICE_PILOT_KEY = 'f1_academy_device_pilot';
+        const FIREBASE_REST_ENDPOINT = 'https://f1-tracker-40ee5-default-rtdb.firebaseio.com/f1_family_academy.json';
+        const LOCAL_STORAGE_KEY = 'f1_gp_academy_cloud_state_v7';
+        const DEVICE_LANG_KEY = 'f1_gp_device_lang_v7';
+        const DEVICE_PILOT_KEY = 'f1_gp_device_pilot_v7';
 
         /* ============================================================================
-           2. F1 TEAMS & CUSTOM SVG EMBLEMS
+           2. F1 CONSTRUCTORS & CUSTOM VECTOR EMBLEMS
            ============================================================================ */
-        const F1_TEAMS = {
+        const CONSTRUCTORS = {
             ferrari: {
                 id: 'ferrari',
                 name: 'Scuderia Ferrari',
-                primary: '#e10600',
-                secondary: '#ffd700',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#e10600"/><path d="M12 26 L20 11 L28 26 Z" fill="#ffd700"/><circle cx="20" cy="22" r="3" fill="#0b0e14"/></svg>`
+                color: '#e10600',
+                accent: '#ffd700',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#e10600" stroke="#ffd700" stroke-width="1.5"/><path d="M13 30 L22 12 L31 30 Z" fill="#ffd700"/><circle cx="22" cy="25" r="3.2" fill="#0a0c10"/></svg>`
             },
             redbull: {
                 id: 'redbull',
-                name: 'Oracle Red Bull',
-                primary: '#1e40af',
-                secondary: '#f59e0b',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#1e3a8a"/><circle cx="20" cy="20" r="9" fill="#f59e0b"/><path d="M10 20 L30 20" stroke="#e10600" stroke-width="3.5"/></svg>`
+                name: 'Oracle Red Bull Racing',
+                color: '#1e3a8a',
+                accent: '#f59e0b',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#172554" stroke="#f59e0b" stroke-width="1.5"/><circle cx="22" cy="22" r="10" fill="#f59e0b"/><path d="M10 22 L34 22" stroke="#e10600" stroke-width="4" stroke-linecap="round"/></svg>`
             },
             mclaren: {
                 id: 'mclaren',
-                name: 'McLaren F1 Team',
-                primary: '#ff8000',
-                secondary: '#00d2be',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#ff8000"/><path d="M11 25 Q20 10 30 16 Q22 18 11 25 Z" fill="#0b0e14"/></svg>`
+                name: 'McLaren Formula 1',
+                color: '#ff8000',
+                accent: '#00d2be',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#ff8000" stroke="#ffffff" stroke-width="1.5"/><path d="M11 28 Q22 11 33 17 Q24 20 11 28 Z" fill="#0a0c10"/></svg>`
             },
             mercedes: {
                 id: 'mercedes',
-                name: 'Mercedes-AMG',
-                primary: '#00d2be',
-                secondary: '#e2e8f0',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#0f172a" stroke="#00d2be" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="none" stroke="#e2e8f0" stroke-width="2"/><path d="M20 10 L20 20 L12 26 M20 20 L28 26" stroke="#00d2be" stroke-width="2.2"/></svg>`
+                name: 'Mercedes-AMG Petronas',
+                color: '#00d2be',
+                accent: '#e2e8f0',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#0f172a" stroke="#00d2be" stroke-width="1.8"/><circle cx="22" cy="22" r="11" fill="none" stroke="#e2e8f0" stroke-width="2"/><path d="M22 11 L22 22 L13 28 M22 22 L31 28" stroke="#00d2be" stroke-width="2.4" stroke-linecap="round"/></svg>`
             },
             aston: {
                 id: 'aston',
-                name: 'Aston Martin F1',
-                primary: '#006f62',
-                secondary: '#cedc00',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#006f62"/><path d="M9 18 L31 18 L26 24 L14 24 Z" fill="#cedc00"/></svg>`
+                name: 'Aston Martin Aramco',
+                color: '#006f62',
+                accent: '#cedc00',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#006f62" stroke="#cedc00" stroke-width="1.5"/><path d="M9 19 L35 19 L29 26 L15 26 Z" fill="#cedc00"/></svg>`
             },
             williams: {
                 id: 'williams',
                 name: 'Williams Racing',
-                primary: '#005aff',
-                secondary: '#38bdf8',
-                svg: `<svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="8" fill="#005aff"/><path d="M10 14 L15 26 L20 17 L25 26 L30 14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></svg>`
+                color: '#005aff',
+                accent: '#38bdf8',
+                badge: `<svg viewBox="0 0 44 44" class="w-9 h-9 shrink-0"><rect x="3" y="3" width="38" height="38" rx="10" fill="#005aff" stroke="#38bdf8" stroke-width="1.5"/><path d="M11 15 L16.5 29 L22 19 L27.5 29 L33 15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
             }
         };
 
         /* ============================================================================
-           3. TRILINGUAL DICTIONARY (RU / TR / EN)
+           3. TRILINGUAL DICTIONARY (RUSSIAN / TURKISH / ENGLISH)
            ============================================================================ */
-        const I18N = {
+        const LANG_PACK = {
             ru: {
-                brand: 'ГОНОЧНАЯ АКАДЕМИЯ F1',
-                cloudOnline: 'Облако',
-                cloudSyncing: 'Синхронизация...',
-                cloudOffline: 'Офлайн (локально)',
+                title: 'ГОНОЧНАЯ АКАДЕМИЯ F1',
+                cloudLive: 'Облако',
+                cloudSync: 'Обновление...',
+                cloudOffline: 'Офлайн',
                 pts: 'PTS',
                 lvl: 'УР.',
                 streak: 'дн.',
                 tabs: {
-                    tasks: '🏁 Заезды дня',
+                    tasks: '🏁 Заезды',
                     homework: '📚 Домашка',
                     tests: '📊 Тесты / Extra',
                     sport: '⚽ Спорт',
@@ -196,129 +244,127 @@
                     shop: '🎁 Паддок',
                     parent: '🔒 Родителям'
                 },
-                morning: '🌅 Утренний прогрев',
-                day: '☀️ Дневная квалификация',
-                evening: '🌙 Вечерний пит-стоп',
-                addTaskBtn: '+ Добавить заезд',
-                resetDayBtn: '🔄 Новый гоночный день',
-                hwTitle: 'Школьные задания и Домашка',
+                sessions: {
+                    morning: '🌅 Утренний прогрев',
+                    day: '☀️ Дневная квалификация',
+                    evening: '🌙 Вечерний пит-стоп'
+                },
+                addLapBtn: '+ Добавить заезд',
+                newRaceDayBtn: '🔄 Новый гоночный день',
+                hwHeader: 'Школьная домашка и задания',
                 hwAddBtn: '+ Добавить ДЗ',
                 hwImportBtn: '📋 Вставить из эл. дневника',
-                hwImportHint: 'Вставьте скопированный текст из школьного портала (каждое задание с новой строки — предмет определится автоматически):',
-                hwImportPlaceholder: 'Математика: стр. 45 № 12, 14\nРусский язык: упр. 88\nАнглийский: выучить слова модуля 3',
+                hwImportHelp: 'Вставьте скопированный текст из школьного портала (каждая строка станет отдельным заданием с автоопределением предмета):',
+                hwImportSample: 'Математика: стр. 45 № 12, 14\nРусский язык: упр. 88\nАнглийский: выучить слова модуля 3',
                 hwEmpty: 'Все домашние задания выполнены или список пуст!',
-                testsTitle: 'Тесты и Extra Work',
-                testsLogBtn: '+ Записать тест / Extra',
-                testsMonthReport: 'Отчёт за текущий месяц по предметам',
-                testsQuestions: 'вопр./зад.',
-                sportTitle: 'Физподготовка пилота (8 дисциплин)',
-                sportTimerStart: '▶️ Старт таймера',
-                sportTimerPause: '⏸️ Пауза',
-                sportTimerSave: '✅ Засчитать время',
-                sportManualAdd: '+ Записать минуты',
-                waterTitle: 'Гидратация пилота',
-                waterGoal: 'Цель дня: 1500 мл (6 стаканов)',
-                waterAddGlass: '+1 стакан (250 мл) • +5 PTS',
-                readingTitle: 'Чтение и телеметрия знаний',
-                readingAddBtn: '+ Записать чтение',
-                journalTitle: 'Бортовой журнал и настроение',
-                journalSaveBtn: '💾 Сохранить запись',
+                testsHeader: 'Тесты и Extra Work',
+                testsAddBtn: '+ Записать тест / Extra',
+                testsMonthSummary: 'Отчёт за текущий месяц по предметам',
+                testsItemsLabel: 'вопр./зад.',
+                sportHeader: 'Физподготовка пилота (8 дисциплин)',
+                sportStart: '▶️ Старт секундомера',
+                sportPause: '⏸️ Пауза',
+                sportLogTimer: '✅ Засчитать время',
+                waterHeader: 'Гидратация в кокпите',
+                waterSub: 'Дневная норма: 1500 мл (6 стаканов)',
+                waterBtn: '+1 стакан (250 мл) • +5 PTS',
+                readingHeader: 'Чтение и телеметрия знаний',
+                readingBtn: '+ Записать чтение',
+                journalHeader: 'Бортовой журнал и настроение',
+                journalBtn: '💾 Сохранить запись (+15 PTS)',
                 moods: [
-                    { id: 'super', emoji: '🤩', label: 'Супер драйв!' },
-                    { id: 'good', emoji: '😊', label: 'Отлично' },
-                    { id: 'ok', emoji: '😐', label: 'Нормально' },
-                    { id: 'tired', emoji: '😴', label: 'Устал' },
-                    { id: 'hard', emoji: '😤', label: 'Сложный день' }
+                    { id: 'super', emoji: '🤩', text: 'Полный газ!' },
+                    { id: 'good', emoji: '😊', text: 'Отлично' },
+                    { id: 'ok', emoji: '😐', text: 'Нормально' },
+                    { id: 'tired', emoji: '😴', text: 'Устал' },
+                    { id: 'hard', emoji: '😤', text: 'Трудный день' }
                 ],
-                calTitle: 'Кубок конструкторов и этапы Гран-при',
-                shopTitle: 'Паддок наград (Обмен PTS)',
-                shopClaimedTitle: 'Купленные купоны пилота',
-                parentTitle: 'Командный мостик родителей',
-                parentLockHint: 'Решите пример или введите PIN-код (по умолчанию 1234):',
-                parentUnlockBtn: 'Открыть доступ',
+                calHeader: 'Кубок конструкторов и этапы Гран-при',
+                shopHeader: 'Паддок наград (Обмен PTS)',
+                shopOwned: 'Полученные купоны пилота',
+                parentHeader: 'Командный мостик родителей',
+                parentGateText: 'Решите пример или введите PIN-код (по умолчанию 1234):',
+                parentUnlock: 'Открыть мостик',
                 save: 'Сохранить',
                 cancel: 'Отмена',
-                delete: 'Удалить',
                 subject: 'Предмет',
-                taskText: 'Задание',
-                rewardPts: 'Награда (PTS)',
-                allDoneToast: 'Отличная работа! Очки начислены!',
-                syncedToast: 'Синхронизировано с облаком!'
+                task: 'Задание',
+                points: 'Награда (PTS)',
+                syncedMsg: 'Данные синхронизированы с облаком!'
             },
             tr: {
-                brand: 'F1 YARIŞ AKADEMİSİ',
-                cloudOnline: 'Bulut Aktif',
-                cloudSyncing: 'Eşitleniyor...',
+                title: 'F1 YARIŞ AKADEMİSİ',
+                cloudLive: 'Bulut Aktif',
+                cloudSync: 'Eşitleniyor...',
                 cloudOffline: 'Çevrimdışı',
                 pts: 'PTS',
                 lvl: 'SVY',
                 streak: 'gün',
                 tabs: {
-                    tasks: '🏁 Günlük Turlar',
+                    tasks: '🏁 Turlar',
                     homework: '📚 Ödevler',
                     tests: '📊 Test / Extra',
                     sport: '⚽ Spor',
-                    water: '💧 Su Takibi',
+                    water: '💧 Su',
                     reading: '📖 Okuma',
                     journal: '📓 Günlük',
                     calendar: '🏆 Takvim',
                     shop: '🎁 Padok',
                     parent: '🔒 Ebeveyn'
                 },
-                morning: '🌅 Sabah Antrenmanı',
-                day: '☀️ Gündüz Sıralama',
-                evening: '🌙 Akşam Pit-Stop',
-                addTaskBtn: '+ Görev Ekle',
-                resetDayBtn: '🔄 Yeni Yarış Günü',
-                hwTitle: 'Okul Ödevleri ve Görevler',
+                sessions: {
+                    morning: '🌅 Sabah Antrenmanı',
+                    day: '☀️ Gündüz Sıralama',
+                    evening: '🌙 Akşam Pit-Stop'
+                },
+                addLapBtn: '+ Tur Görevi Ekle',
+                newRaceDayBtn: '🔄 Yeni Yarış Günü',
+                hwHeader: 'Okul Ödevleri ve Görevler',
                 hwAddBtn: '+ Ödev Ekle',
                 hwImportBtn: '📋 e-Okul / Günlükten Yapıştır',
-                hwImportHint: 'Okul portalından kopyaladığınız ödevleri yapıştırın (her satıra bir ödev):',
-                hwImportPlaceholder: 'Matematik: Sayfa 45 soru 1-10\nTürkçe: Kitap özeti çıkar\nİngilizce: Ünite 3 kelimeleri',
+                hwImportHelp: 'Okul portalından kopyaladığınız metni yapıştırın (her satır otomatik ders algılamayla eklenir):',
+                hwImportSample: 'Matematik: Sayfa 45 soru 1-10\nTürkçe: Kitap özeti çıkar\nİngilizce: Ünite 3 kelimeleri',
                 hwEmpty: 'Tüm ödevler tamamlandı!',
-                testsTitle: 'Testler ve Extra Work',
-                testsLogBtn: '+ Test / Extra Kaydet',
-                testsMonthReport: 'Bu Ayın Ders Bazlı Raporu',
-                testsQuestions: 'soru',
-                sportTitle: 'Pilot Fiziksel Antrenmanı (8 Branş)',
-                sportTimerStart: '▶️ Kronometreyi Başlat',
-                sportTimerPause: '⏸️ Duraklat',
-                sportTimerSave: '✅ Süreyi Kaydet',
-                sportManualAdd: '+ Dakika Ekle',
-                waterTitle: 'Pilot Hidrasyon Takibi',
-                waterGoal: 'Günlük hedef: 1500 ml (6 bardak)',
-                waterAddGlass: '+1 Bardak (250 ml) • +5 PTS',
-                readingTitle: 'Kitap Okuma Kaydı',
-                readingAddBtn: '+ Okuma Kaydet',
-                journalTitle: 'Pilot Seyir Defteri ve Ruh Hali',
-                journalSaveBtn: '💾 Kaydet',
+                testsHeader: 'Testler ve Extra Work',
+                testsAddBtn: '+ Test / Extra Kaydet',
+                testsMonthSummary: 'Bu Ayın Ders Bazlı Raporu',
+                testsItemsLabel: 'soru',
+                sportHeader: 'Pilot Fiziksel Antrenmanı (8 Branş)',
+                sportStart: '▶️ Kronometreyi Başlat',
+                sportPause: '⏸️ Duraklat',
+                sportLogTimer: '✅ Süreyi Kaydet',
+                waterHeader: 'Kokpit Hidrasyon Takibi',
+                waterSub: 'Günlük hedef: 1500 ml (6 bardak)',
+                waterBtn: '+1 Bardak (250 ml) • +5 PTS',
+                readingHeader: 'Kitap Okuma Kaydı',
+                readingBtn: '+ Okuma Kaydet',
+                journalHeader: 'Pilot Seyir Defteri ve Ruh Hali',
+                journalBtn: '💾 Kaydet (+15 PTS)',
                 moods: [
-                    { id: 'super', emoji: '🤩', label: 'Süper Enerji!' },
-                    { id: 'good', emoji: '😊', label: 'Çok İyi' },
-                    { id: 'ok', emoji: '😐', label: 'Normal' },
-                    { id: 'tired', emoji: '😴', label: 'Yorgun' },
-                    { id: 'hard', emoji: '😤', label: 'Zor Gün' }
+                    { id: 'super', emoji: '🤩', text: 'Tam Gaz!' },
+                    { id: 'good', emoji: '😊', text: 'Çok İyi' },
+                    { id: 'ok', emoji: '😐', text: 'Normal' },
+                    { id: 'tired', emoji: '😴', text: 'Yorgun' },
+                    { id: 'hard', emoji: '😤', text: 'Zor Gün' }
                 ],
-                calTitle: 'Grand Prix Takvimi ve Şampiyona',
-                shopTitle: 'Padok Ödül Mağazası (PTS)',
-                shopClaimedTitle: 'Kazanılan Ödül Kuponları',
-                parentTitle: 'Ebeveyn Komuta Merkezi',
-                parentLockHint: 'İşlemi çözün veya PIN kodunu girin (varsayılan 1234):',
-                parentUnlockBtn: 'Giriş Yap',
+                calHeader: 'Grand Prix Takvimi ve Sıralama',
+                shopHeader: 'Padok Ödül Mağazası (PTS)',
+                shopOwned: 'Kazanılan Ödül Kuponları',
+                parentHeader: 'Ebeveyn Komuta Merkezi',
+                parentGateText: 'İşlemi çözün veya PIN kodunu girin (varsayılan 1234):',
+                parentUnlock: 'Giriş Yap',
                 save: 'Kaydet',
                 cancel: 'İptal',
-                delete: 'Sil',
                 subject: 'Ders',
-                taskText: 'Ödev / Görev',
-                rewardPts: 'Ödül (PTS)',
-                allDoneToast: 'Harika iş! Puanlar eklendi!',
-                syncedToast: 'Bulut ile eşitlendi!'
+                task: 'Görev / Ödev',
+                points: 'Ödül (PTS)',
+                syncedMsg: 'Bulut ile eşitlendi!'
             },
             en: {
-                brand: 'F1 GRAND PRIX ACADEMY',
-                cloudOnline: 'Cloud Live',
-                cloudSyncing: 'Syncing...',
-                cloudOffline: 'Offline (Local)',
+                title: 'F1 GRAND PRIX ACADEMY',
+                cloudLive: 'Cloud Live',
+                cloudSync: 'Syncing...',
+                cloudOffline: 'Offline',
                 pts: 'PTS',
                 lvl: 'LVL',
                 streak: 'd',
@@ -334,107 +380,106 @@
                     shop: '🎁 Paddock',
                     parent: '🔒 Parents'
                 },
-                morning: '🌅 Morning Warm-Up',
-                day: '☀️ Qualifying Session',
-                evening: '🌙 Evening Pit-Stop',
-                addTaskBtn: '+ Add Lap Task',
-                resetDayBtn: '🔄 Start New Race Day',
-                hwTitle: 'School Homework & Assignments',
+                sessions: {
+                    morning: '🌅 Morning Warm-Up',
+                    day: '☀️ Qualifying Session',
+                    evening: '🌙 Evening Pit-Stop'
+                },
+                addLapBtn: '+ Add Lap Task',
+                newRaceDayBtn: '🔄 Start New Race Day',
+                hwHeader: 'School Homework & Assignments',
                 hwAddBtn: '+ Add Homework',
                 hwImportBtn: '📋 Paste from School Portal',
-                hwImportHint: 'Paste copied lines from your school journal (one task per line — subjects auto-detected):',
-                hwImportPlaceholder: 'Math: Page 45 ex. 12-14\nEnglish: Read Chapter 4\nScience: Lab worksheet',
+                hwImportHelp: 'Paste copied text from your school portal (each line creates a task with automatic subject detection):',
+                hwImportSample: 'Math: Page 45 ex. 12-14\nEnglish: Read Chapter 4\nScience: Lab worksheet',
                 hwEmpty: 'All homework completed or list is empty!',
-                testsTitle: 'Tests & Extra Work Log',
-                testsLogBtn: '+ Log Test / Extra Work',
-                testsMonthReport: 'Current Month Subject Report',
-                testsQuestions: 'items',
-                sportTitle: 'Driver Fitness Training (8 Disciplines)',
-                sportTimerStart: '▶️ Start Stopwatch',
-                sportTimerPause: '⏸️ Pause',
-                sportTimerSave: '✅ Log Session',
-                sportManualAdd: '+ Log Minutes',
-                waterTitle: 'Cockpit Hydration',
-                waterGoal: 'Daily target: 1500 ml (6 glasses)',
-                waterAddGlass: '+1 Glass (250 ml) • +5 PTS',
-                readingTitle: 'Reading Telemetry',
-                readingAddBtn: '+ Log Reading',
-                journalTitle: 'Driver Mood & Reflection Log',
-                journalSaveBtn: '💾 Save Entry',
+                testsHeader: 'Tests & Extra Work Log',
+                testsAddBtn: '+ Log Test / Extra Work',
+                testsMonthSummary: 'Current Month Subject Report',
+                testsItemsLabel: 'items',
+                sportHeader: 'Driver Fitness Training (8 Disciplines)',
+                sportStart: '▶️ Start Stopwatch',
+                sportPause: '⏸️ Pause',
+                sportLogTimer: '✅ Log Session',
+                waterHeader: 'Cockpit Hydration',
+                waterSub: 'Daily target: 1500 ml (6 glasses)',
+                waterBtn: '+1 Glass (250 ml) • +5 PTS',
+                readingHeader: 'Reading Telemetry',
+                readingBtn: '+ Log Reading',
+                journalHeader: 'Driver Mood & Reflection Log',
+                journalBtn: '💾 Save Entry (+15 PTS)',
                 moods: [
-                    { id: 'super', emoji: '🤩', label: 'Full Throttle!' },
-                    { id: 'good', emoji: '😊', label: 'Great' },
-                    { id: 'ok', emoji: '😐', label: 'Steady' },
-                    { id: 'tired', emoji: '😴', label: 'Tired' },
-                    { id: 'hard', emoji: '😤', label: 'Tough Day' }
+                    { id: 'super', emoji: '🤩', text: 'Full Throttle!' },
+                    { id: 'good', emoji: '😊', text: 'Great' },
+                    { id: 'ok', emoji: '😐', text: 'Steady' },
+                    { id: 'tired', emoji: '😴', text: 'Tired' },
+                    { id: 'hard', emoji: '😤', text: 'Tough Day' }
                 ],
-                calTitle: 'Grand Prix Calendar & Standings',
-                shopTitle: 'Paddock Rewards Store (PTS)',
-                shopClaimedTitle: 'Claimed Reward Passes',
-                parentTitle: 'Parent Pit-Wall Command',
-                parentLockHint: 'Solve math challenge or enter PIN (default 1234):',
-                parentUnlockBtn: 'Unlock',
+                calHeader: 'Grand Prix Calendar & Standings',
+                shopHeader: 'Paddock Rewards Store (PTS)',
+                shopOwned: 'Claimed Reward Passes',
+                parentHeader: 'Parent Pit-Wall Command',
+                parentGateText: 'Solve math challenge or enter PIN (default 1234):',
+                parentUnlock: 'Unlock',
                 save: 'Save',
                 cancel: 'Cancel',
-                delete: 'Delete',
                 subject: 'Subject',
-                taskText: 'Assignment',
-                rewardPts: 'Reward (PTS)',
-                allDoneToast: 'Great lap! Points awarded!',
-                syncedToast: 'Synced with cloud!'
+                task: 'Assignment',
+                points: 'Reward (PTS)',
+                syncedMsg: 'Synced with cloud!'
             }
         };
 
-        const SPORTS_LIST = [
+        const SPORT_DISCIPLINES = [
             { id: 'football', icon: '⚽', ru: 'Футбол', tr: 'Futbol', en: 'Football' },
             { id: 'swimming', icon: '🏊', ru: 'Плавание', tr: 'Yüzme', en: 'Swimming' },
             { id: 'running', icon: '🏃', ru: 'Бег / Кардио', tr: 'Koşu', en: 'Running' },
             { id: 'cycling', icon: '🚴', ru: 'Велосипед', tr: 'Bisiklet', en: 'Cycling' },
             { id: 'martial', icon: '🥋', ru: 'Единоборства', tr: 'Dövüş Sporları', en: 'Martial Arts' },
-            { id: 'gymnastics', icon: '🤸', ru: 'Гимнастика / Зарядка', tr: 'Jimnastik', en: 'Gymnastics' },
+            { id: 'gymnastics', icon: '🤸', ru: 'Зарядка / ОФП', tr: 'Jimnastik', en: 'Gymnastics' },
             { id: 'basketball', icon: '🏀', ru: 'Баскетбол', tr: 'Basketbol', en: 'Basketball' },
             { id: 'tennis', icon: '🎾', ru: 'Теннис / Другое', tr: 'Tenis / Diğer', en: 'Tennis / Other' }
         ];
 
-        const SUBJECT_COLORS = {
-            math: { label: 'Математика / Math', badge: 'bg-blue-500/20 text-blue-300 border-blue-500/40' },
-            lang: { label: 'Язык / Türkçe / Русский', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-            english: { label: 'English / Иностр.', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40' },
-            science: { label: 'Наука / Fen / Окр. мир', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
-            general: { label: 'Предмет / Ders', badge: 'bg-slate-500/20 text-slate-300 border-slate-500/40' }
+        const SUBJECT_THEMES = {
+            math: 'bg-blue-500/20 text-blue-300 border-blue-400/40',
+            lang: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+            english: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
+            science: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
+            general: 'bg-slate-500/20 text-slate-300 border-slate-400/40'
         };
 
         /* ============================================================================
-           4. DEFAULT INITIAL STATE & SAFE MIGRATION
+           4. DATA MODEL & STATE SANITIZATION
            ============================================================================ */
-        function todayISO() {
+        function getTodayStr() {
             return new Date().toISOString().slice(0, 10);
         }
 
-        function currentMonthISO() {
+        function getMonthStr() {
             return new Date().toISOString().slice(0, 7);
         }
 
-        function buildStarterTasks() {
+        function createDefaultTasks() {
             return [
                 { id: 't1', period: 'morning', title: 'Заправить кровать и умыться / Yatağı topla', pts: 10, done: false },
                 { id: 't2', period: 'morning', title: 'Утренняя зарядка 5 минут / Sabah egzersizi', pts: 10, done: false },
-                { id: 't3', period: 'day', title: 'Собрать рюкзак на завтра / Çantayı hazırla', pts: 15, done: false },
+                { id: 't3', period: 'day', title: 'Собрать школьный рюкзак / Çantayı hazırla', pts: 15, done: false },
                 { id: 't4', period: 'day', title: 'Порядок на рабочем столе / Masayı düzenle', pts: 15, done: false },
-                { id: 't5', period: 'evening', title: 'Без гаджетов за 30 мин до сна / Ekransız uyku', pts: 20, done: false },
-                { id: 't6', period: 'evening', title: 'Помощь родителям дома / Aileye yardım', pts: 15, done: false }
+                { id: 't5', period: 'evening', title: 'Без экранов за 30 мин до сна / Ekransız uyku', pts: 20, done: false },
+                { id: 't6', period: 'evening', title: 'Помощь родителям по дому / Aileye yardım', pts: 15, done: false }
             ];
         }
 
-        function buildStarterHomework() {
+        function createDefaultHomework() {
             return [
-                { id: 'hw1', subject: 'Математика / Matematik', cat: 'math', text: 'Решить задачи на повторение (стр. 42 № 1–5)', pts: 25, dueDate: todayISO(), done: false },
-                { id: 'hw2', subject: 'English / Английский', cat: 'english', text: 'Выучить 10 новых слов и прочитать диалог', pts: 20, dueDate: todayISO(), done: false },
-                { id: 'hw3', subject: 'Литература / Okuma', cat: 'lang', text: 'Прочитать главу из книги и пересказать', pts: 20, dueDate: todayISO(), done: false }
+                { id: 'hw1', subject: 'Математика / Matematik', cat: 'math', text: 'Решить задачи на повторение (стр. 42 № 1–5)', pts: 25, dueDate: getTodayStr(), done: false },
+                { id: 'hw2', subject: 'English / Английский', cat: 'english', text: 'Выучить 10 новых слов и прочитать диалог', pts: 20, dueDate: getTodayStr(), done: false },
+                { id: 'hw3', subject: 'Литература / Okuma', cat: 'lang', text: 'Прочитать главу из книги и пересказать', pts: 20, dueDate: getTodayStr(), done: false }
             ];
         }
 
-        function buildStarterPilot(id, name, teamId, number) {
+        function createPilotProfile(id, name, teamId, number) {
             return {
                 id,
                 name,
@@ -443,27 +488,27 @@
                 pts: 50,
                 xp: 120,
                 streak: 1,
-                tasks: buildStarterTasks(),
-                homework: buildStarterHomework(),
+                tasks: createDefaultTasks(),
+                homework: createDefaultHomework(),
                 tests: [
-                    { id: 'tst1', subject: 'Математика / Matematik', title: 'Тренировочный тест №1', questions: 15, correct: 14, pts: 30, month: currentMonthISO(), date: todayISO() }
+                    { id: 'tst1', subject: 'Математика / Matematik', title: 'Тренировочный тест №1', questions: 15, correct: 14, pts: 30, month: getMonthStr(), date: getTodayStr() }
                 ],
                 sportLogs: [],
                 waterMl: 250,
-                waterDate: todayISO(),
+                waterDate: getTodayStr(),
                 readingLogs: [],
                 journalLogs: [],
                 claimedRewards: []
             };
         }
 
-        function buildDefaultState() {
+        function createInitialState() {
             return {
                 updatedAt: Date.now(),
                 parentPin: '1234',
                 pilots: [
-                    buildStarterPilot('pilot_1', 'Пилот 1', 'ferrari', 16),
-                    buildStarterPilot('pilot_2', 'Пилот 2', 'mclaren', 4)
+                    createPilotProfile('pilot_1', 'Пилот 1', 'ferrari', 16),
+                    createPilotProfile('pilot_2', 'Пилот 2', 'mclaren', 4)
                 ],
                 rewards: [
                     { id: 'rew1', title: '🎮 30 минут игр на приставке / ПК', cost: 80 },
@@ -480,213 +525,213 @@
             };
         }
 
-        function sanitizeState(raw) {
-            const def = buildDefaultState();
-            if (!raw || typeof raw !== 'object') return def;
-            const clean = {
+        function normalizeState(raw) {
+            const base = createInitialState();
+            if (!raw || typeof raw !== 'object') return base;
+            const out = {
                 updatedAt: Number(raw.updatedAt) || Date.now(),
                 parentPin: String(raw.parentPin || '1234'),
-                pilots: Array.isArray(raw.pilots) && raw.pilots.length > 0 ? raw.pilots : def.pilots,
-                rewards: Array.isArray(raw.rewards) && raw.rewards.length > 0 ? raw.rewards : def.rewards,
-                gpEvents: Array.isArray(raw.gpEvents) && raw.gpEvents.length > 0 ? raw.gpEvents : def.gpEvents
+                pilots: Array.isArray(raw.pilots) && raw.pilots.length ? raw.pilots : base.pilots,
+                rewards: Array.isArray(raw.rewards) && raw.rewards.length ? raw.rewards : base.rewards,
+                gpEvents: Array.isArray(raw.gpEvents) && raw.gpEvents.length ? raw.gpEvents : base.gpEvents
             };
-            clean.pilots = clean.pilots.map((p, idx) => ({
-                id: p.id || `pilot_${idx + 1}`,
-                name: p.name || `Пилот ${idx + 1}`,
-                teamId: F1_TEAMS[p.teamId] ? p.teamId : (idx === 0 ? 'ferrari' : 'mclaren'),
-                number: Number(p.number) || (idx === 0 ? 16 : 4),
+            out.pilots = out.pilots.map((p, i) => ({
+                id: p.id || `pilot_${i + 1}`,
+                name: p.name || `Пилот ${i + 1}`,
+                teamId: CONSTRUCTORS[p.teamId] ? p.teamId : (i === 0 ? 'ferrari' : 'mclaren'),
+                number: Number(p.number) || (i === 0 ? 16 : 4),
                 pts: Number(p.pts) || 0,
                 xp: Number(p.xp) || 0,
                 streak: Number(p.streak) || 1,
-                tasks: Array.isArray(p.tasks) && p.tasks.length > 0 ? p.tasks : buildStarterTasks(),
-                homework: Array.isArray(p.homework) ? p.homework : buildStarterHomework(),
+                tasks: Array.isArray(p.tasks) && p.tasks.length ? p.tasks : createDefaultTasks(),
+                homework: Array.isArray(p.homework) ? p.homework : [],
                 tests: Array.isArray(p.tests) ? p.tests : [],
                 sportLogs: Array.isArray(p.sportLogs) ? p.sportLogs : [],
-                waterMl: p.waterDate === todayISO() ? (Number(p.waterMl) || 0) : 0,
-                waterDate: todayISO(),
+                waterMl: p.waterDate === getTodayStr() ? (Number(p.waterMl) || 0) : 0,
+                waterDate: getTodayStr(),
                 readingLogs: Array.isArray(p.readingLogs) ? p.readingLogs : [],
                 journalLogs: Array.isArray(p.journalLogs) ? p.journalLogs : [],
                 claimedRewards: Array.isArray(p.claimedRewards) ? p.claimedRewards : []
             }));
-            return clean;
+            return out;
         }
 
         /* ============================================================================
-           5. APP RUNTIME STATE & DIRECT FIREBASE REST SYNC ENGINE
+           5. RUNTIME STATE & REAL-TIME FIREBASE REST SYNCHRONIZATION ENGINE
            ============================================================================ */
         let deviceLang = localStorage.getItem(DEVICE_LANG_KEY) || 'ru';
-        if (!I18N[deviceLang]) deviceLang = 'ru';
+        if (!LANG_PACK[deviceLang]) deviceLang = 'ru';
 
-        let appState = (() => {
+        let state = (() => {
             try {
-                const cached = localStorage.getItem(LOCAL_CACHE_KEY);
-                return cached ? sanitizeState(JSON.parse(cached)) : buildDefaultState();
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                return raw ? normalizeState(JSON.parse(raw)) : createInitialState();
             } catch (e) {
-                return buildDefaultState();
+                return createInitialState();
             }
         })();
 
-        let activePilotId = localStorage.getItem(DEVICE_PILOT_KEY) || appState.pilots[0].id;
-        if (!appState.pilots.some(p => p.id === activePilotId)) {
-            activePilotId = appState.pilots[0].id;
-        }
+        let activePilotId = localStorage.getItem(DEVICE_PILOT_KEY) || state.pilots[0].id;
+        if (!state.pilots.some(p => p.id === activePilotId)) activePilotId = state.pilots[0].id;
 
         let activeTab = 'tasks';
-        let parentUnlocked = false;
-        let mathChallenge = { a: 7, b: 8, ans: 15 };
-        let selectedSportId = 'football';
-        let selectedMoodId = 'good';
-        let stopwatchSec = 0;
-        let stopwatchInterval = null;
-        let isPushInFlight = false;
-        let pendingPushTimer = null;
-        let lastCloudSyncTime = '--:--';
-        let cloudConnState = 'syncing'; // 'online' | 'syncing' | 'offline'
+        let isParentUnlocked = false;
+        let mathGate = { a: 8, b: 7, ans: 15 };
+        let selectedSport = 'football';
+        let selectedMood = 'good';
+        let stopwatchSeconds = 0;
+        let stopwatchTimer = null;
 
-        function t() {
-            return I18N[deviceLang] || I18N.ru;
+        let pushInProgress = false;
+        let pushDebounce = null;
+        let cloudStatus = 'syncing'; // 'online' | 'syncing' | 'offline'
+        let lastSyncClock = '--:--';
+
+        function tr() {
+            return LANG_PACK[deviceLang] || LANG_PACK.ru;
         }
 
-        function getActivePilot() {
-            let p = appState.pilots.find(x => x.id === activePilotId);
+        function currentPilot() {
+            let p = state.pilots.find(x => x.id === activePilotId);
             if (!p) {
-                p = appState.pilots[0];
+                p = state.pilots[0];
                 activePilotId = p.id;
             }
             return p;
         }
 
-        function updateCloudPillUI() {
-            const pill = document.getElementById('cloud-status-pill');
-            const dot = document.getElementById('cloud-dot');
-            const txt = document.getElementById('cloud-status-text');
-            if (!pill || !dot || !txt) return;
-
-            if (cloudConnState === 'online') {
-                pill.className = 'inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-400';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                txt.textContent = `${t().cloudOnline} • ${lastCloudSyncTime}`;
-            } else if (cloudConnState === 'syncing') {
-                pill.className = 'inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 sync-pulse';
-                txt.textContent = t().cloudSyncing;
-            } else {
-                pill.className = 'inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/90 border border-red-500/40 text-red-400';
-                dot.className = 'w-2 h-2 rounded-full bg-red-500';
-                txt.textContent = t().cloudOffline;
-            }
-        }
-
-        function saveLocalCache() {
+        function persistLocally() {
             try {
-                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appState));
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
             } catch (e) {}
         }
 
-        function commitMutation(toastMsg = null) {
-            appState.updatedAt = Date.now();
-            saveLocalCache();
-            renderAll();
-            if (toastMsg) showToast(toastMsg);
+        function refreshCloudBadge() {
+            const btn = document.getElementById('cloud-pill-btn');
+            const dot = document.getElementById('cloud-beacon');
+            const lbl = document.getElementById('cloud-label');
+            if (!btn || !dot || !lbl) return;
 
-            clearTimeout(pendingPushTimer);
-            pendingPushTimer = setTimeout(() => {
-                pushStateToFirebase();
-            }, 250);
-        }
-
-        async function pushStateToFirebase() {
-            if (isPushInFlight) return;
-            isPushInFlight = true;
-            cloudConnState = 'syncing';
-            updateCloudPillUI();
-
-            try {
-                const res = await fetch(FIREBASE_DB_URL, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(appState)
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                cloudConnState = 'online';
-                lastCloudSyncTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            } catch (err) {
-                cloudConnState = 'offline';
-            } finally {
-                isPushInFlight = false;
-                updateCloudPillUI();
+            if (cloudStatus === 'online') {
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-mono font-bold hover:border-emerald-400 transition';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                lbl.textContent = `${tr().cloudLive} • ${lastSyncClock}`;
+            } else if (cloudStatus === 'syncing') {
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold transition';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 beacon-sync';
+                lbl.textContent = tr().cloudSync;
+            } else {
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-red-500/40 text-red-400 text-xs font-mono font-bold transition';
+                dot.className = 'w-2 h-2 rounded-full bg-red-500';
+                lbl.textContent = tr().cloudOffline;
             }
         }
 
-        async function pullStateFromFirebase(isInitial = false) {
-            if (isPushInFlight) return;
-            try {
-                const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now(), { cache: 'no-store' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const remoteData = await res.json();
+        function mutateAndSync(toastText = null) {
+            state.updatedAt = Date.now();
+            persistLocally();
+            renderApp();
+            if (toastText) notifyToast(toastText);
 
-                if (!remoteData || typeof remoteData !== 'object') {
-                    // Database is empty on first run -> seed it with initial local state
-                    await pushStateToFirebase();
+            clearTimeout(pushDebounce);
+            pushDebounce = setTimeout(() => {
+                pushToCloud();
+            }, 220);
+        }
+
+        async function pushToCloud() {
+            if (pushInProgress) return;
+            pushInProgress = true;
+            cloudStatus = 'syncing';
+            refreshCloudBadge();
+
+            try {
+                const response = await fetch(FIREBASE_REST_ENDPOINT, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                cloudStatus = 'online';
+                lastSyncClock = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            } catch (err) {
+                cloudStatus = 'offline';
+            } finally {
+                pushInProgress = false;
+                refreshCloudBadge();
+            }
+        }
+
+        async function pullFromCloud(forceOverwrite = false) {
+            if (pushInProgress) return;
+            try {
+                const response = await fetch(FIREBASE_REST_ENDPOINT + '?cb=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const cloudObj = await response.json();
+
+                if (!cloudObj || typeof cloudObj !== 'object') {
+                    // Empty Firebase node on first launch -> upload initial state
+                    await pushToCloud();
                     return;
                 }
 
-                const remoteSanitized = sanitizeState(remoteData);
-                if (isInitial || remoteSanitized.updatedAt > (appState.updatedAt || 0)) {
-                    appState = remoteSanitized;
-                    saveLocalCache();
-                    renderAll();
+                const cleanCloud = normalizeState(cloudObj);
+                if (forceOverwrite || cleanCloud.updatedAt > (state.updatedAt || 0)) {
+                    state = cleanCloud;
+                    persistLocally();
+                    renderApp();
                 }
 
-                cloudConnState = 'online';
-                lastCloudSyncTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                cloudStatus = 'online';
+                lastSyncClock = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             } catch (err) {
-                cloudConnState = 'offline';
+                cloudStatus = 'offline';
             } finally {
-                updateCloudPillUI();
+                refreshCloudBadge();
             }
         }
 
-        async function forceCloudPull() {
-            cloudConnState = 'syncing';
-            updateCloudPillUI();
-            await pullStateFromFirebase(true);
-            if (cloudConnState === 'online') {
-                showToast(t().syncedToast);
+        async function forceCloudRefresh() {
+            cloudStatus = 'syncing';
+            refreshCloudBadge();
+            await pullFromCloud(true);
+            if (cloudStatus === 'online') {
+                notifyToast(tr().syncedMsg);
             }
         }
 
         /* ============================================================================
-           6. UI HELPERS, TOASTS, MODALS & SOUND FEEDBACK
+           6. UI UTILITIES (TOASTS, MODALS, ESCAPING, POINT REWARDS)
            ============================================================================ */
-        function showToast(msg, isError = false) {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            el.className = `px-4 py-3 rounded-xl font-semibold text-sm shadow-xl border pointer-events-auto transition-all ${
-                isError
+        function notifyToast(message, isDanger = false) {
+            const stack = document.getElementById('toast-stack');
+            const item = document.createElement('div');
+            item.className = `px-4 py-3 rounded-2xl text-sm font-bold shadow-2xl border pointer-events-auto animate-pop ${
+                isDanger
                     ? 'bg-red-950/95 border-red-500 text-red-100'
                     : 'bg-slate-900/95 border-[#00d2be] text-white'
             }`;
-            el.textContent = msg;
-            container.appendChild(el);
+            item.textContent = message;
+            stack.appendChild(item);
             setTimeout(() => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 250);
-            }, 2600);
+                item.style.opacity = '0';
+                item.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => item.remove(), 260);
+            }, 2500);
         }
 
-        function openModal(htmlContent) {
-            const backdrop = document.getElementById('modal-backdrop');
-            const box = document.getElementById('modal-box');
-            box.innerHTML = htmlContent;
-            backdrop.classList.remove('hidden');
+        function showModal(html) {
+            const overlay = document.getElementById('modal-overlay');
+            const card = document.getElementById('modal-card');
+            card.innerHTML = html;
+            overlay.classList.remove('hidden');
         }
 
-        function closeModal() {
-            document.getElementById('modal-backdrop').classList.add('hidden');
+        function hideModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
         }
 
-        function escapeHtml(str) {
+        function esc(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -694,168 +739,167 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function setDeviceLang(lang) {
-            deviceLang = lang;
-            localStorage.setItem(DEVICE_LANG_KEY, lang);
-            renderAll();
+        function changeDeviceLanguage(code) {
+            deviceLang = code;
+            localStorage.setItem(DEVICE_LANG_KEY, code);
+            renderApp();
         }
 
-        function selectPilot(pilotId) {
-            activePilotId = pilotId;
-            localStorage.setItem(DEVICE_PILOT_KEY, pilotId);
-            renderAll();
+        function switchPilot(id) {
+            activePilotId = id;
+            localStorage.setItem(DEVICE_PILOT_KEY, id);
+            renderApp();
         }
 
-        function setActiveTab(tabKey) {
-            activeTab = tabKey;
-            renderAll();
+        function switchTab(tab) {
+            activeTab = tab;
+            renderApp();
         }
 
-        function awardPilotPoints(pilot, deltaPts, deltaXp = 0) {
-            pilot.pts = Math.max(0, (Number(pilot.pts) || 0) + deltaPts);
-            pilot.xp = Math.max(0, (Number(pilot.xp) || 0) + (deltaXp || Math.max(0, deltaPts * 2)));
+        function grantPoints(pilot, ptsDelta, xpDelta) {
+            pilot.pts = Math.max(0, (Number(pilot.pts) || 0) + ptsDelta);
+            pilot.xp = Math.max(0, (Number(pilot.xp) || 0) + xpDelta);
         }
 
         /* ============================================================================
-           7. RENDER HEADER & NAVIGATION
+           7. RENDER HEADER, PILOT SWITCHER & NAVIGATION
            ============================================================================ */
-        function renderHeaderAndNav() {
-            document.getElementById('ui-brand').textContent = t().brand;
-            updateCloudPillUI();
+        function renderChrome() {
+            document.getElementById('ui-app-title').textContent = tr().title;
+            document.getElementById('header-date-badge').textContent = getTodayStr();
+            refreshCloudBadge();
 
-            // Language buttons
             ['ru', 'tr', 'en'].forEach(code => {
-                const btn = document.getElementById(`lang-btn-${code}`);
-                if (!btn) return;
-                btn.className = code === deviceLang
-                    ? 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#e10600] text-white shadow'
-                    : 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white';
+                const el = document.getElementById(`btn-lang-${code}`);
+                if (!el) return;
+                el.className = code === deviceLang
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-[#e10600] text-white shadow'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white';
             });
 
-            // Pilot Switcher Pills
-            const switcher = document.getElementById('pilot-switcher-bar');
-            switcher.innerHTML = appState.pilots.map(p => {
-                const team = F1_TEAMS[p.teamId] || F1_TEAMS.ferrari;
-                const isActive = p.id === activePilotId;
+            // Pilot Selector Cards
+            const bar = document.getElementById('pilot-cards-bar');
+            bar.innerHTML = state.pilots.map(p => {
+                const team = CONSTRUCTORS[p.teamId] || CONSTRUCTORS.ferrari;
+                const active = p.id === activePilotId;
                 return `
-                    <button type="button" onclick="selectPilot('${p.id}')"
-                        class="btn-touch flex items-center gap-2 px-3 py-1.5 rounded-xl border text-left shrink-0 ${
-                            isActive
-                                ? 'bg-slate-800/95 border-[#00d2be] text-white shadow-md shadow-teal-500/15'
-                                : 'bg-slate-950/70 border-white/10 text-slate-400 hover:text-white'
+                    <button type="button" onclick="switchPilot('${p.id}')"
+                        class="btn-press flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border text-left shrink-0 ${
+                            active
+                                ? 'bg-slate-800/95 border-[#00d2be] text-white shadow-lg shadow-teal-500/15'
+                                : 'bg-slate-950/75 border-white/10 text-slate-400 hover:text-white'
                         }">
-                        ${team.svg}
+                        ${team.badge}
                         <div>
-                            <div class="font-bold text-sm leading-tight">${escapeHtml(p.name)}</div>
-                            <div class="text-[11px] font-mono text-slate-400">#${p.number} • ${p.pts} ${t().pts}</div>
+                            <div class="font-bold text-sm leading-tight">${esc(p.name)}</div>
+                            <div class="text-[11px] font-mono text-slate-400">#${p.number} • ${team.name.split(' ')[0]}</div>
                         </div>
                     </button>
                 `;
             }).join('');
 
             // Active Pilot Telemetry HUD
-            const pilot = getActivePilot();
-            const level = Math.floor((pilot.xp || 0) / 100) + 1;
-            const xpInLevel = (pilot.xp || 0) % 100;
-            const pendingHw = (pilot.homework || []).filter(h => !h.done).length;
+            const p = currentPilot();
+            const lvl = Math.floor((p.xp || 0) / 100) + 1;
+            const xpMod = (p.xp || 0) % 100;
+            const openHwCount = (p.homework || []).filter(h => !h.done).length;
 
-            document.getElementById('active-pilot-hud').innerHTML = `
-                <div class="flex items-center gap-3">
+            document.getElementById('pilot-telemetry-hud').innerHTML = `
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
                     <div>
-                        <div class="text-[11px] font-mono text-slate-400 uppercase">${t().lvl} ${level} (${xpInLevel}/100 XP)</div>
-                        <div class="w-24 sm:w-32 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
-                            <div class="h-full bg-gradient-to-r from-[#e10600] to-[#00d2be]" style="width:${xpInLevel}%"></div>
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-300">
+                            <span class="font-bold text-[#00d2be]">${tr().lvl} ${lvl}</span>
+                            <span>${xpMod}/100 XP</span>
+                        </div>
+                        <div class="w-28 sm:w-36 h-2.5 bg-slate-900 rounded-full overflow-hidden mt-1 border border-white/10">
+                            <div class="h-full bg-gradient-to-r from-[#e10600] via-[#ff8000] to-[#00d2be]" style="width:${xpMod}%"></div>
                         </div>
                     </div>
-                    <div class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-center">
-                        <div class="text-[10px] font-mono text-amber-300 uppercase">${t().pts}</div>
-                        <div class="font-f1 font-bold text-base sm:text-lg text-[#ffd700] leading-none">${pilot.pts}</div>
-                    </div>
-                    <div class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-400/40 text-center">
-                        <div class="text-[10px] font-mono text-red-300">🔥</div>
-                        <div class="font-mono font-bold text-sm text-white leading-none">${pilot.streak}${t().streak}</div>
+                    <div class="flex items-center gap-2">
+                        <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-center">
+                            <div class="text-[10px] font-mono text-amber-300 uppercase">${tr().pts}</div>
+                            <div class="font-f1 font-black text-base text-[#ffd700] leading-none">${p.pts}</div>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-xl bg-red-500/15 border border-red-400/40 text-center">
+                            <div class="text-[10px] font-mono text-red-300">🔥</div>
+                            <div class="font-mono font-bold text-sm text-white leading-none">${p.streak}${tr().streak}</div>
+                        </div>
                     </div>
                 </div>
             `;
 
             // Navigation Tabs
-            const navEl = document.getElementById('main-nav-tabs');
-            const tabKeys = ['tasks', 'homework', 'tests', 'sport', 'water', 'reading', 'journal', 'calendar', 'shop', 'parent'];
-            navEl.innerHTML = tabKeys.map(k => {
-                const isCur = activeTab === k;
-                const badge = (k === 'homework' && pendingHw > 0)
-                    ? `<span class="ml-1 px-1.5 py-0.2 text-[11px] font-mono rounded-full bg-[#e10600] text-white">${pendingHw}</span>`
+            const tabsOrder = ['tasks', 'homework', 'tests', 'sport', 'water', 'reading', 'journal', 'calendar', 'shop', 'parent'];
+            document.getElementById('tabs-bar').innerHTML = tabsOrder.map(key => {
+                const isSelected = activeTab === key;
+                const badge = (key === 'homework' && openHwCount > 0)
+                    ? `<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-white text-[#e10600] font-extrabold">${openHwCount}</span>`
                     : '';
                 return `
-                    <button type="button" onclick="setActiveTab('${k}')"
-                        class="btn-touch shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                            isCur
-                                ? 'bg-[#e10600] border-red-400 text-white shadow-lg shadow-red-600/25'
-                                : 'bg-[#151a24] border-white/10 text-slate-300 hover:border-white/25'
+                    <button type="button" onclick="switchTab('${key}')"
+                        class="btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                            isSelected
+                                ? 'bg-[#e10600] border-red-400 text-white shadow-lg shadow-red-600/30'
+                                : 'bg-[#131720] border-white/10 text-slate-300 hover:border-white/25'
                         }">
-                        ${t().tabs[k]}${badge}
+                        ${tr().tabs[key]}${badge}
                     </button>
                 `;
             }).join('');
         }
 
         /* ============================================================================
-           8. TAB 1: DAILY LAPS (TASKS)
+           8. MODULE 1: DAILY LAPS / TASKS
            ============================================================================ */
-        function renderTasksTab(mount) {
-            const pilot = getActivePilot();
-            const periods = [
-                { key: 'morning', label: t().morning },
-                { key: 'day', label: t().day },
-                { key: 'evening', label: t().evening }
-            ];
+        function viewTasks(root) {
+            const p = currentPilot();
+            const periods = ['morning', 'day', 'evening'];
+            const done = p.tasks.filter(x => x.done).length;
+            const total = p.tasks.length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
 
-            const doneCount = pilot.tasks.filter(x => x.done).length;
-            const totalCount = pilot.tasks.length;
-            const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
                         <div>
-                            <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().tabs.tasks} — ${escapeHtml(pilot.name)}</h2>
-                            <p class="text-xs font-mono text-slate-400">${doneCount} / ${totalCount} (${pct}%)</p>
+                            <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().tabs.tasks} • ${esc(p.name)}</h2>
+                            <p class="text-xs font-mono text-slate-400 mt-0.5">Прогресс круга: ${done} / ${total} (${pct}%)</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="openAddTaskModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs sm:text-sm">
-                                ${t().addTaskBtn}
+                            <button type="button" onclick="openNewTaskModal()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-extrabold text-xs sm:text-sm">
+                                ${tr().addLapBtn}
                             </button>
-                            <button type="button" onclick="resetPilotDailyTasks()" class="btn-touch px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-slate-200 font-semibold text-xs">
-                                ${t().resetDayBtn}
+                            <button type="button" onclick="resetDailyLaps()" class="btn-press px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-slate-200 font-semibold text-xs">
+                                ${tr().newRaceDayBtn}
                             </button>
                         </div>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-white/10">
                         <div class="h-full bg-gradient-to-r from-[#e10600] via-[#ff8000] to-[#00d2be] transition-all duration-300" style="width:${pct}%"></div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                     ${periods.map(per => {
-                        const list = pilot.tasks.filter(x => x.period === per.key);
+                        const items = p.tasks.filter(x => x.period === per);
                         return `
-                            <div class="card-carbon p-4">
-                                <h3 class="font-f1 font-bold text-sm sm:text-base text-[#00d2be] mb-3 pb-2 border-b border-white/10">${per.label}</h3>
+                            <div class="carbon-panel p-4">
+                                <h3 class="font-f1 font-bold text-xs sm:text-sm uppercase text-[#00d2be] mb-3 pb-2 border-b border-white/10">${tr().sessions[per]}</h3>
                                 <div class="flex flex-col gap-2">
-                                    ${list.map(task => `
-                                        <div onclick="togglePilotTask('${task.id}')"
-                                            class="btn-touch flex items-center justify-between gap-2.5 p-3 rounded-xl border cursor-pointer ${
-                                                task.done
+                                    ${items.map(item => `
+                                        <div onclick="toggleLapTask('${item.id}')"
+                                            class="btn-press flex items-center justify-between gap-2.5 p-3 rounded-xl border cursor-pointer ${
+                                                item.done
                                                     ? 'bg-emerald-950/35 border-emerald-500/40 text-slate-400 line-through'
                                                     : 'bg-slate-900/90 border-white/10 text-white hover:border-[#00d2be]/60'
                                             }">
                                             <div class="flex items-center gap-2.5">
-                                                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold border ${
-                                                    task.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-500 text-transparent'
+                                                <span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold border ${
+                                                    item.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-500 text-transparent'
                                                 }">✓</span>
-                                                <span class="text-sm font-medium leading-snug">${escapeHtml(task.title)}</span>
+                                                <span class="text-sm font-medium leading-snug">${esc(item.title)}</span>
                                             </div>
-                                            <span class="shrink-0 font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 text-[#ffd700]">+${task.pts}</span>
+                                            <span class="shrink-0 font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 text-[#ffd700]">+${item.pts}</span>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -866,124 +910,121 @@
             `;
         }
 
-        function togglePilotTask(taskId) {
-            const pilot = getActivePilot();
-            const task = pilot.tasks.find(x => x.id === taskId);
-            if (!task) return;
-            task.done = !task.done;
-            if (task.done) {
-                awardPilotPoints(pilot, task.pts, task.pts * 2);
-                commitMutation(`+${task.pts} ${t().pts}!`);
+        function toggleLapTask(id) {
+            const p = currentPilot();
+            const item = p.tasks.find(x => x.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            if (item.done) {
+                grantPoints(p, item.pts, item.pts * 2);
+                mutateAndSync(`+${item.pts} ${tr().pts}!`);
             } else {
-                awardPilotPoints(pilot, -task.pts, -task.pts * 2);
-                commitMutation();
+                grantPoints(p, -item.pts, -item.pts * 2);
+                mutateAndSync();
             }
         }
 
-        function resetPilotDailyTasks() {
-            const pilot = getActivePilot();
-            const completedAny = pilot.tasks.some(x => x.done);
-            pilot.tasks.forEach(x => { x.done = false; });
-            if (completedAny) pilot.streak = (pilot.streak || 1) + 1;
-            commitMutation(t().resetDayBtn);
+        function resetDailyLaps() {
+            const p = currentPilot();
+            if (p.tasks.some(x => x.done)) p.streak = (p.streak || 1) + 1;
+            p.tasks.forEach(x => { x.done = false; });
+            mutateAndSync(tr().newRaceDayBtn);
         }
 
-        function openAddTaskModal() {
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-white mb-4">${t().addTaskBtn}</h3>
+        function openNewTaskModal() {
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-white mb-4">${tr().addLapBtn}</h3>
                 <div class="flex flex-col gap-3">
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">${t().taskText}</label>
-                        <input id="m-task-title" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="...">
+                        <label class="block text-xs text-slate-400 mb-1">${tr().task}</label>
+                        <input id="inp-task-name" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="...">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">Сессия / Session</label>
-                            <select id="m-task-period" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
-                                <option value="morning">${t().morning}</option>
-                                <option value="day" selected>${t().day}</option>
-                                <option value="evening">${t().evening}</option>
+                            <label class="block text-xs text-slate-400 mb-1">Сессия</label>
+                            <select id="inp-task-period" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
+                                <option value="morning">${tr().sessions.morning}</option>
+                                <option value="day" selected>${tr().sessions.day}</option>
+                                <option value="evening">${tr().sessions.evening}</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">${t().rewardPts}</label>
-                            <input id="m-task-pts" type="number" value="15" min="5" max="200" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                            <label class="block text-xs text-slate-400 mb-1">${tr().points}</label>
+                            <input id="inp-task-pts" type="number" value="15" min="5" max="200" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                         </div>
                     </div>
                     <div class="flex justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                        <button type="button" onclick="submitAddTaskModal()" class="btn-touch px-4 py-2 rounded-xl bg-[#e10600] text-white text-sm font-bold">${t().save}</button>
+                        <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                        <button type="button" onclick="saveNewTaskModal()" class="btn-press px-4 py-2 rounded-xl bg-[#e10600] text-white text-sm font-bold">${tr().save}</button>
                     </div>
                 </div>
             `);
         }
 
-        function submitAddTaskModal() {
-            const title = document.getElementById('m-task-title').value.trim();
-            const period = document.getElementById('m-task-period').value;
-            const pts = Math.max(1, Number(document.getElementById('m-task-pts').value) || 15);
+        function saveNewTaskModal() {
+            const title = document.getElementById('inp-task-name').value.trim();
+            const period = document.getElementById('inp-task-period').value;
+            const pts = Math.max(1, Number(document.getElementById('inp-task-pts').value) || 15);
             if (!title) return;
-
-            const pilot = getActivePilot();
-            pilot.tasks.push({ id: 't_' + Date.now(), period, title, pts, done: false });
-            closeModal();
-            commitMutation();
+            currentPilot().tasks.push({ id: 't_' + Date.now(), period, title, pts, done: false });
+            hideModal();
+            mutateAndSync();
         }
 
         /* ============================================================================
-           9. TAB 2: HOMEWORK + SMART JOURNAL IMPORT
+           9. MODULE 2: HOMEWORK + SMART SCHOOL PORTAL BULK PARSER
            ============================================================================ */
-        function detectSubjectCategory(line) {
-            const low = line.toLowerCase();
+        function classifySubject(text) {
+            const low = text.toLowerCase();
             if (/матем|алгебр|геометр|math|matematik/.test(low)) return { cat: 'math', subject: 'Математика / Math' };
             if (/русск|литерат|чтен|türkçe|edebiyat/.test(low)) return { cat: 'lang', subject: 'Язык / Литература' };
             if (/англ|english|ingilizce/.test(low)) return { cat: 'english', subject: 'English' };
             if (/физик|хим|биол|окруж|fen|science/.test(low)) return { cat: 'science', subject: 'Наука / Science' };
-            return { cat: 'general', subject: line.includes(':') ? line.split(':')[0].trim() : 'Школа / Ders' };
+            return { cat: 'general', subject: text.includes(':') ? text.split(':')[0].trim() : 'Школа / Ders' };
         }
 
-        function renderHomeworkTab(mount) {
-            const pilot = getActivePilot();
-            const hwList = pilot.homework || [];
+        function viewHomework(root) {
+            const p = currentPilot();
+            const list = p.homework || [];
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
                         <div>
-                            <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().hwTitle}</h2>
-                            <p class="text-xs font-mono text-slate-400">${escapeHtml(pilot.name)} • ${hwList.filter(h => h.done).length}/${hwList.length}</p>
+                            <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().hwHeader}</h2>
+                            <p class="text-xs font-mono text-slate-400 mt-0.5">${esc(p.name)} • Выполнено ${list.filter(x => x.done).length} из ${list.length}</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="openHwImportModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm">
-                                ${t().hwImportBtn}
+                            <button type="button" onclick="openBulkHwModal()" class="btn-press px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm">
+                                ${tr().hwImportBtn}
                             </button>
-                            <button type="button" onclick="openAddHwModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs sm:text-sm">
-                                ${t().hwAddBtn}
+                            <button type="button" onclick="openSingleHwModal()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-extrabold text-xs sm:text-sm">
+                                ${tr().hwAddBtn}
                             </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex flex-col gap-2.5">
-                    ${hwList.length === 0 ? `<div class="card-carbon p-6 text-center text-slate-400 text-sm">${t().hwEmpty}</div>` : hwList.map(hw => {
-                        const style = SUBJECT_COLORS[hw.cat] || SUBJECT_COLORS.general;
+                    ${list.length === 0 ? `<div class="carbon-panel p-6 text-center text-slate-400 text-sm">${tr().hwEmpty}</div>` : list.map(hw => {
+                        const badgeCls = SUBJECT_THEMES[hw.cat] || SUBJECT_THEMES.general;
                         return `
-                            <div class="card-carbon p-3.5 sm:p-4 flex items-center justify-between gap-3 ${hw.done ? 'opacity-65' : ''}">
-                                <div onclick="toggleHomework('${hw.id}')" class="flex items-start gap-3 flex-1 cursor-pointer">
+                            <div class="carbon-panel p-3.5 sm:p-4 flex items-center justify-between gap-3 ${hw.done ? 'opacity-60' : ''}">
+                                <div onclick="toggleHwItem('${hw.id}')" class="flex items-start gap-3 flex-1 cursor-pointer">
                                     <span class="mt-0.5 w-6 h-6 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold border ${
                                         hw.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-500 text-transparent'
                                     }">✓</span>
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2 mb-1">
-                                            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border ${style.badge}">${escapeHtml(hw.subject)}</span>
-                                            <span class="text-[11px] font-mono text-slate-400">📅 ${escapeHtml(hw.dueDate || todayISO())}</span>
+                                            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border ${badgeCls}">${esc(hw.subject)}</span>
+                                            <span class="text-[11px] font-mono text-slate-400">📅 ${esc(hw.dueDate || getTodayStr())}</span>
                                         </div>
-                                        <div class="text-sm sm:text-base font-medium ${hw.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(hw.text)}</div>
+                                        <div class="text-sm sm:text-base font-medium ${hw.done ? 'line-through text-slate-400' : 'text-white'}">${esc(hw.text)}</div>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-[#ffd700]">+${hw.pts}</span>
-                                    <button type="button" onclick="deleteHomework('${hw.id}')" class="w-9 h-9 rounded-lg bg-slate-800/90 text-slate-400 hover:text-red-400 text-xs">🗑️</button>
+                                    <button type="button" onclick="removeHwItem('${hw.id}')" class="w-9 h-9 rounded-xl bg-slate-800/90 text-slate-400 hover:text-red-400 text-xs">🗑️</button>
                                 </div>
                             </div>
                         `;
@@ -992,183 +1033,180 @@
             `;
         }
 
-        function toggleHomework(hwId) {
-            const pilot = getActivePilot();
-            const hw = pilot.homework.find(x => x.id === hwId);
+        function toggleHwItem(id) {
+            const p = currentPilot();
+            const hw = p.homework.find(x => x.id === id);
             if (!hw) return;
             hw.done = !hw.done;
             if (hw.done) {
-                awardPilotPoints(pilot, hw.pts, hw.pts * 2);
-                commitMutation(`+${hw.pts} ${t().pts}!`);
+                grantPoints(p, hw.pts, hw.pts * 2);
+                mutateAndSync(`+${hw.pts} ${tr().pts}!`);
             } else {
-                awardPilotPoints(pilot, -hw.pts, -hw.pts * 2);
-                commitMutation();
+                grantPoints(p, -hw.pts, -hw.pts * 2);
+                mutateAndSync();
             }
         }
 
-        function deleteHomework(hwId) {
-            const pilot = getActivePilot();
-            pilot.homework = pilot.homework.filter(x => x.id !== hwId);
-            commitMutation();
+        function removeHwItem(id) {
+            const p = currentPilot();
+            p.homework = p.homework.filter(x => x.id !== id);
+            mutateAndSync();
         }
 
-        function openAddHwModal() {
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-white mb-4">${t().hwAddBtn}</h3>
+        function openSingleHwModal() {
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-white mb-4">${tr().hwAddBtn}</h3>
                 <div class="flex flex-col gap-3">
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">${t().subject}</label>
-                        <input id="m-hw-subj" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Математика / English">
+                        <label class="block text-xs text-slate-400 mb-1">${tr().subject}</label>
+                        <input id="inp-hw-subj" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Математика / English">
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">${t().taskText}</label>
-                        <input id="m-hw-text" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Стр. 32 № 4, 5">
+                        <label class="block text-xs text-slate-400 mb-1">${tr().task}</label>
+                        <input id="inp-hw-body" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Стр. 32 № 4, 5">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">Назначить / Pilot</label>
-                            <select id="m-hw-target" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
-                                <option value="${activePilotId}">${escapeHtml(getActivePilot().name)}</option>
+                            <label class="block text-xs text-slate-400 mb-1">Пилот / Pilot</label>
+                            <select id="inp-hw-who" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
+                                <option value="${activePilotId}">${esc(currentPilot().name)}</option>
                                 <option value="ALL">👥 Всем пилотам / All</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">${t().rewardPts}</label>
-                            <input id="m-hw-pts" type="number" value="25" min="5" max="200" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                            <label class="block text-xs text-slate-400 mb-1">${tr().points}</label>
+                            <input id="inp-hw-pts" type="number" value="25" min="5" max="200" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                         </div>
                     </div>
                     <div class="flex justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                        <button type="button" onclick="submitAddHwModal()" class="btn-touch px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${t().save}</button>
+                        <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                        <button type="button" onclick="saveSingleHwModal()" class="btn-press px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${tr().save}</button>
                     </div>
                 </div>
             `);
         }
 
-        function submitAddHwModal() {
-            const subjRaw = document.getElementById('m-hw-subj').value.trim() || 'Школа';
-            const text = document.getElementById('m-hw-text').value.trim();
-            const target = document.getElementById('m-hw-target').value;
-            const pts = Math.max(5, Number(document.getElementById('m-hw-pts').value) || 25);
+        function saveSingleHwModal() {
+            const subj = document.getElementById('inp-hw-subj').value.trim() || 'Школа';
+            const text = document.getElementById('inp-hw-body').value.trim();
+            const who = document.getElementById('inp-hw-who').value;
+            const pts = Math.max(5, Number(document.getElementById('inp-hw-pts').value) || 25);
             if (!text) return;
 
-            const det = detectSubjectCategory(subjRaw);
-            const recipients = target === 'ALL' ? appState.pilots : [getActivePilot()];
-            recipients.forEach((p, idx) => {
+            const det = classifySubject(subj);
+            const targets = who === 'ALL' ? state.pilots : [currentPilot()];
+            targets.forEach((p, idx) => {
                 p.homework.unshift({
                     id: 'hw_' + Date.now() + '_' + idx,
-                    subject: subjRaw,
+                    subject: subj,
                     cat: det.cat,
                     text,
                     pts,
-                    dueDate: todayISO(),
+                    dueDate: getTodayStr(),
                     done: false
                 });
             });
-            closeModal();
-            commitMutation();
+            hideModal();
+            mutateAndSync('ДЗ добавлено и отправлено в облако!');
         }
 
-        function openHwImportModal() {
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-amber-400 mb-2">${t().hwImportBtn}</h3>
-                <p class="text-xs text-slate-300 mb-3">${t().hwImportHint}</p>
-                <textarea id="m-hw-bulk" rows="6" class="w-full p-3 rounded-xl bg-slate-950 border border-white/15 text-white text-sm mb-3" placeholder="${t().hwImportPlaceholder}"></textarea>
+        function openBulkHwModal() {
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-amber-400 mb-2">${tr().hwImportBtn}</h3>
+                <p class="text-xs text-slate-300 mb-3">${tr().hwImportHelp}</p>
+                <textarea id="inp-hw-bulk" rows="6" class="w-full p-3 rounded-xl bg-slate-950 border border-white/15 text-white text-sm mb-3" placeholder="${tr().hwImportSample}"></textarea>
                 <div class="mb-3">
-                    <label class="block text-xs text-slate-400 mb-1">Кому добавить / Assign to:</label>
-                    <select id="m-hw-bulk-target" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
-                        <option value="${activePilotId}">${escapeHtml(getActivePilot().name)}</option>
+                    <label class="block text-xs text-slate-400 mb-1">Назначить пилоту / Assign to:</label>
+                    <select id="inp-hw-bulk-who" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
+                        <option value="${activePilotId}">${esc(currentPilot().name)}</option>
                         <option value="ALL">👥 Всем пилотам / All Pilots</option>
                     </select>
                 </div>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                    <button type="button" onclick="submitHwBulkImport()" class="btn-touch px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-sm font-bold">${t().save}</button>
+                    <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                    <button type="button" onclick="saveBulkHwModal()" class="btn-press px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-sm font-bold">${tr().save}</button>
                 </div>
             `);
         }
 
-        function submitHwBulkImport() {
-            const raw = document.getElementById('m-hw-bulk').value;
-            const target = document.getElementById('m-hw-bulk-target').value;
+        function saveBulkHwModal() {
+            const raw = document.getElementById('inp-hw-bulk').value;
+            const who = document.getElementById('inp-hw-bulk-who').value;
             const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 1);
-            if (lines.length === 0) return;
+            if (!lines.length) return;
 
-            const recipients = target === 'ALL' ? appState.pilots : [getActivePilot()];
+            const targets = who === 'ALL' ? state.pilots : [currentPilot()];
             lines.forEach((line, lIdx) => {
-                const det = detectSubjectCategory(line);
-                const cleanText = line.includes(':') ? line.split(':').slice(1).join(':').trim() || line : line;
-                recipients.forEach((p, pIdx) => {
+                const det = classifySubject(line);
+                const body = line.includes(':') ? line.split(':').slice(1).join(':').trim() || line : line;
+                targets.forEach((p, pIdx) => {
                     p.homework.unshift({
-                        id: `hw_imp_${Date.now()}_${lIdx}_${pIdx}`,
+                        id: `hw_b_${Date.now()}_${lIdx}_${pIdx}`,
                         subject: det.subject,
                         cat: det.cat,
-                        text: cleanText,
+                        text: body,
                         pts: 25,
-                        dueDate: todayISO(),
+                        dueDate: getTodayStr(),
                         done: false
                     });
                 });
             });
-            closeModal();
-            commitMutation(`+${lines.length} ДЗ!`);
+            hideModal();
+            mutateAndSync(`+${lines.length} ДЗ в облаке!`);
         }
 
         /* ============================================================================
-           10. TAB 3: TESTS & EXTRA WORK + MONTHLY REPORT BY SUBJECT
+           10. MODULE 3: TESTS & EXTRA WORK + MONTHLY REPORT BY SUBJECT
            ============================================================================ */
-        function renderTestsTab(mount) {
-            const pilot = getActivePilot();
-            const curMonth = currentMonthISO();
-            const monthLogs = (pilot.tests || []).filter(x => x.month === curMonth);
+        function viewTests(root) {
+            const p = currentPilot();
+            const curM = getMonthStr();
+            const monthItems = (p.tests || []).filter(x => x.month === curM);
 
-            // Group by subject for monthly summary
-            const bySubj = {};
-            let totalQ = 0;
-            monthLogs.forEach(item => {
-                totalQ += Number(item.questions) || 0;
-                if (!bySubj[item.subject]) bySubj[item.subject] = { count: 0, questions: 0, correct: 0 };
-                bySubj[item.subject].count += 1;
-                bySubj[item.subject].questions += Number(item.questions) || 0;
-                bySubj[item.subject].correct += Number(item.correct) || 0;
+            const grouped = {};
+            let totalMonthQuestions = 0;
+            monthItems.forEach(tItem => {
+                totalMonthQuestions += Number(tItem.questions) || 0;
+                if (!grouped[tItem.subject]) grouped[tItem.subject] = { tests: 0, questions: 0, correct: 0 };
+                grouped[tItem.subject].tests += 1;
+                grouped[tItem.subject].questions += Number(tItem.questions) || 0;
+                grouped[tItem.subject].correct += Number(tItem.correct) || 0;
             });
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2">
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
                     <div>
-                        <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().testsTitle}</h2>
-                        <p class="text-xs font-mono text-slate-400">${t().testsMonthReport} (${curMonth}): <span class="text-[#00d2be] font-bold">${totalQ} ${t().testsQuestions}</span></p>
+                        <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().testsHeader}</h2>
+                        <p class="text-xs font-mono text-slate-400 mt-0.5">${tr().testsMonthSummary} (${curM}): <span class="text-[#00d2be] font-bold">${totalMonthQuestions} ${tr().testsItemsLabel}</span></p>
                     </div>
-                    <button type="button" onclick="openAddTestModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs sm:text-sm">
-                        ${t().testsLogBtn}
+                    <button type="button" onclick="openNewTestModal()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-extrabold text-xs sm:text-sm">
+                        ${tr().testsAddBtn}
                     </button>
                 </div>
 
-                <!-- Monthly Subject Breakdown -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-4">
-                    ${Object.keys(bySubj).map(s => {
-                        const row = bySubj[s];
-                        const acc = row.questions > 0 ? Math.round((row.correct / row.questions) * 100) : 100;
+                    ${Object.keys(grouped).map(subj => {
+                        const row = grouped[subj];
+                        const pct = row.questions ? Math.round((row.correct / row.questions) * 100) : 100;
                         return `
-                            <div class="card-carbon p-3.5 border-l-4 border-l-[#00d2be]">
-                                <div class="font-bold text-sm text-white">${escapeHtml(s)}</div>
+                            <div class="carbon-panel p-3.5 border-l-4 border-l-[#00d2be]">
+                                <div class="font-bold text-sm text-white">${esc(subj)}</div>
                                 <div class="flex items-center justify-between mt-2 text-xs font-mono">
-                                    <span class="text-slate-300">${row.count} тестов • <b>${row.questions}</b> ${t().testsQuestions}</span>
-                                    <span class="text-emerald-400 font-bold">${acc}%</span>
+                                    <span class="text-slate-300">${row.tests} работ • <b>${row.questions}</b> ${tr().testsItemsLabel}</span>
+                                    <span class="text-emerald-400 font-bold">${pct}%</span>
                                 </div>
                             </div>
                         `;
                     }).join('')}
                 </div>
 
-                <!-- Recent Entries -->
                 <div class="flex flex-col gap-2">
-                    ${(pilot.tests || []).map(item => `
-                        <div class="card-carbon p-3.5 flex items-center justify-between gap-2">
+                    ${(p.tests || []).map(item => `
+                        <div class="carbon-panel p-3.5 flex items-center justify-between gap-2">
                             <div>
-                                <div class="text-xs font-mono text-[#00d2be]">${escapeHtml(item.subject)} • ${escapeHtml(item.date)}</div>
-                                <div class="font-bold text-sm text-white">${escapeHtml(item.title)}</div>
-                                <div class="text-xs text-slate-400 font-mono">${item.correct}/${item.questions} ${t().testsQuestions}</div>
+                                <div class="text-xs font-mono text-[#00d2be]">${esc(item.subject)} • ${esc(item.date)}</div>
+                                <div class="font-bold text-sm text-white">${esc(item.title)}</div>
+                                <div class="text-xs text-slate-400 font-mono">Результат: ${item.correct}/${item.questions} ${tr().testsItemsLabel}</div>
                             </div>
                             <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-[#ffd700]">+${item.pts} PTS</span>
                         </div>
@@ -1177,86 +1215,85 @@
             `;
         }
 
-        function openAddTestModal() {
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-white mb-4">${t().testsLogBtn}</h3>
+        function openNewTestModal() {
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-white mb-4">${tr().testsAddBtn}</h3>
                 <div class="flex flex-col gap-3">
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">${t().subject}</label>
-                        <input id="m-tst-subj" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Математика / English / Fen">
+                        <label class="block text-xs text-slate-400 mb-1">${tr().subject}</label>
+                        <input id="inp-tst-subj" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Математика / English / Fen">
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Тема теста / Extra Work</label>
-                        <input id="m-tst-title" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Пробный тест №2">
+                        <label class="block text-xs text-slate-400 mb-1">Название теста / Extra Work</label>
+                        <input id="inp-tst-title" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Вариант №2">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">Всего вопросов</label>
-                            <input id="m-tst-q" type="number" value="20" min="1" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                            <input id="inp-tst-total" type="number" value="20" min="1" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">Правильных ответов</label>
-                            <input id="m-tst-ok" type="number" value="18" min="0" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                            <label class="block text-xs text-slate-400 mb-1">Верных ответов</label>
+                            <input id="inp-tst-ok" type="number" value="18" min="0" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                         </div>
                     </div>
                     <div class="flex justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                        <button type="button" onclick="submitAddTestModal()" class="btn-touch px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${t().save}</button>
+                        <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                        <button type="button" onclick="saveNewTestModal()" class="btn-press px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${tr().save}</button>
                     </div>
                 </div>
             `);
         }
 
-        function submitAddTestModal() {
-            const subject = document.getElementById('m-tst-subj').value.trim() || 'Общий';
-            const title = document.getElementById('m-tst-title').value.trim() || 'Extra Work';
-            const questions = Math.max(1, Number(document.getElementById('m-tst-q').value) || 10);
-            const correct = Math.min(questions, Math.max(0, Number(document.getElementById('m-tst-ok').value) || questions));
+        function saveNewTestModal() {
+            const subject = document.getElementById('inp-tst-subj').value.trim() || 'Общий';
+            const title = document.getElementById('inp-tst-title').value.trim() || 'Extra Work';
+            const questions = Math.max(1, Number(document.getElementById('inp-tst-total').value) || 10);
+            const correct = Math.min(questions, Math.max(0, Number(document.getElementById('inp-tst-ok').value) || questions));
             const pts = Math.max(15, Math.round(questions * 1.5));
 
-            const pilot = getActivePilot();
-            pilot.tests.unshift({
+            const p = currentPilot();
+            p.tests.unshift({
                 id: 'tst_' + Date.now(),
                 subject,
                 title,
                 questions,
                 correct,
                 pts,
-                month: currentMonthISO(),
-                date: todayISO()
+                month: getMonthStr(),
+                date: getTodayStr()
             });
-            awardPilotPoints(pilot, pts, pts * 2);
-            closeModal();
-            commitMutation(`+${pts} ${t().pts}!`);
+            grantPoints(p, pts, pts * 2);
+            hideModal();
+            mutateAndSync(`+${pts} ${tr().pts}!`);
         }
 
         /* ============================================================================
-           11. TAB 4: SPORTS (8 DISCIPLINES + LIVE STOPWATCH)
+           11. MODULE 4: SPORTS (8 DISCIPLINES + LIVE STOPWATCH)
            ============================================================================ */
-        function formatStopwatch(sec) {
+        function formatClock(sec) {
             const m = Math.floor(sec / 60).toString().padStart(2, '0');
             const s = (sec % 60).toString().padStart(2, '0');
             return `${m}:${s}`;
         }
 
-        function renderSportTab(mount) {
-            const pilot = getActivePilot();
-            const totalSportMins = (pilot.sportLogs || []).reduce((acc, x) => acc + (Number(x.mins) || 0), 0);
+        function viewSport(root) {
+            const p = currentPilot();
+            const totalMins = (p.sportLogs || []).reduce((acc, x) => acc + (Number(x.mins) || 0), 0);
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4">
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4">
                     <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().sportTitle}</h2>
-                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-teal-500/15 text-[#00d2be] font-bold">⏱️ ${totalSportMins} мин</span>
+                        <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().sportHeader}</h2>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-teal-500/15 text-[#00d2be] font-bold">⏱️ ${totalMins} мин</span>
                     </div>
 
-                    <!-- 8 Disciplines Grid -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-                        ${SPORTS_LIST.map(sp => {
-                            const active = sp.id === selectedSportId;
+                        ${SPORT_DISCIPLINES.map(sp => {
+                            const active = sp.id === selectedSport;
                             return `
-                                <button type="button" onclick="selectedSportId='${sp.id}'; renderAll();"
-                                    class="btn-touch p-2.5 rounded-xl border text-left flex items-center gap-2 ${
+                                <button type="button" onclick="selectedSport='${sp.id}'; renderApp();"
+                                    class="btn-press p-2.5 rounded-xl border text-left flex items-center gap-2 ${
                                         active ? 'bg-[#00d2be]/20 border-[#00d2be] text-white' : 'bg-slate-900/80 border-white/10 text-slate-300'
                                     }">
                                     <span class="text-xl">${sp.icon}</span>
@@ -1266,20 +1303,19 @@
                         }).join('')}
                     </div>
 
-                    <!-- Stopwatch & Quick Log -->
                     <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div class="text-center sm:text-left">
-                            <div class="text-xs font-mono text-slate-400 uppercase">Секундомер / Stopwatch</div>
-                            <div id="sw-clock" class="font-mono text-3xl sm:text-4xl font-bold text-[#ffd700] mt-0.5">${formatStopwatch(stopwatchSec)}</div>
+                            <div class="text-[11px] font-mono text-slate-400 uppercase">Секундомер тренировки</div>
+                            <div id="live-stopwatch-display" class="font-mono text-3xl sm:text-4xl font-bold text-[#ffd700] mt-0.5">${formatClock(stopwatchSeconds)}</div>
                         </div>
                         <div class="flex flex-wrap justify-center gap-2">
-                            <button type="button" onclick="toggleStopwatch()" class="btn-touch px-3.5 py-2 rounded-xl bg-slate-800 border border-white/15 text-white font-bold text-xs">
-                                ${stopwatchInterval ? t().sportTimerPause : t().sportTimerStart}
+                            <button type="button" onclick="toggleSportStopwatch()" class="btn-press px-3.5 py-2 rounded-xl bg-slate-800 border border-white/15 text-white font-bold text-xs">
+                                ${stopwatchTimer ? tr().sportPause : tr().sportStart}
                             </button>
-                            <button type="button" onclick="saveStopwatchSport()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs">
-                                ${t().sportTimerSave}
+                            <button type="button" onclick="commitStopwatchSession()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs">
+                                ${tr().sportLogTimer}
                             </button>
-                            <button type="button" onclick="quickAddSportMins(30)" class="btn-touch px-3.5 py-2 rounded-xl bg-[#e10600] text-white font-bold text-xs">
+                            <button type="button" onclick="logSportMinutes(30)" class="btn-press px-3.5 py-2 rounded-xl bg-[#e10600] text-white font-bold text-xs">
                                 +30 мин (+30 PTS)
                             </button>
                         </div>
@@ -1287,12 +1323,12 @@
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    ${(pilot.sportLogs || []).slice(0, 10).map(log => `
-                        <div class="card-carbon p-3 flex items-center justify-between">
+                    ${(p.sportLogs || []).slice(0, 10).map(log => `
+                        <div class="carbon-panel p-3.5 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
                                 <span class="text-xl">${log.icon || '⚽'}</span>
                                 <div>
-                                    <div class="font-bold text-sm text-white">${escapeHtml(log.name)}</div>
+                                    <div class="font-bold text-sm text-white">${esc(log.name)}</div>
                                     <div class="text-xs font-mono text-slate-400">${log.date} • ${log.mins} мин</div>
                                 </div>
                             </div>
@@ -1303,108 +1339,108 @@
             `;
         }
 
-        function toggleStopwatch() {
-            if (stopwatchInterval) {
-                clearInterval(stopwatchInterval);
-                stopwatchInterval = null;
+        function toggleSportStopwatch() {
+            if (stopwatchTimer) {
+                clearInterval(stopwatchTimer);
+                stopwatchTimer = null;
             } else {
-                stopwatchInterval = setInterval(() => {
-                    stopwatchSec += 1;
-                    const el = document.getElementById('sw-clock');
-                    if (el) el.textContent = formatStopwatch(stopwatchSec);
+                stopwatchTimer = setInterval(() => {
+                    stopwatchSeconds += 1;
+                    const el = document.getElementById('live-stopwatch-display');
+                    if (el) el.textContent = formatClock(stopwatchSeconds);
                 }, 1000);
             }
-            renderAll();
+            renderApp();
         }
 
-        function saveStopwatchSport() {
-            const mins = Math.max(5, Math.ceil(stopwatchSec / 60));
-            if (stopwatchInterval) {
-                clearInterval(stopwatchInterval);
-                stopwatchInterval = null;
+        function commitStopwatchSession() {
+            const mins = Math.max(5, Math.ceil(stopwatchSeconds / 60));
+            if (stopwatchTimer) {
+                clearInterval(stopwatchTimer);
+                stopwatchTimer = null;
             }
-            stopwatchSec = 0;
-            quickAddSportMins(mins);
+            stopwatchSeconds = 0;
+            logSportMinutes(mins);
         }
 
-        function quickAddSportMins(mins) {
-            const pilot = getActivePilot();
-            const sp = SPORTS_LIST.find(x => x.id === selectedSportId) || SPORTS_LIST[0];
+        function logSportMinutes(mins) {
+            const p = currentPilot();
+            const sp = SPORT_DISCIPLINES.find(x => x.id === selectedSport) || SPORT_DISCIPLINES[0];
             const pts = Math.max(10, mins);
-            pilot.sportLogs.unshift({
+            p.sportLogs.unshift({
                 id: 'sp_' + Date.now(),
                 icon: sp.icon,
                 name: sp[deviceLang] || sp.ru,
                 mins,
                 pts,
-                date: todayISO()
+                date: getTodayStr()
             });
-            awardPilotPoints(pilot, pts, pts * 2);
-            commitMutation(`+${pts} ${t().pts}!`);
+            grantPoints(p, pts, pts * 2);
+            mutateAndSync(`+${pts} ${tr().pts}!`);
         }
 
         /* ============================================================================
-           12. TAB 5: HYDRATION TRACKER
+           12. MODULE 5: HYDRATION TRACKER
            ============================================================================ */
-        function renderWaterTab(mount) {
-            const pilot = getActivePilot();
-            const ml = pilot.waterMl || 0;
-            const target = 1500;
-            const pct = Math.min(100, Math.round((ml / target) * 100));
-            const glasses = Math.round(ml / 250);
+        function viewWater(root) {
+            const p = currentPilot();
+            const ml = p.waterMl || 0;
+            const goal = 1500;
+            const pct = Math.min(100, Math.round((ml / goal) * 100));
+            const cups = Math.round(ml / 250);
 
-            mount.innerHTML = `
-                <div class="card-carbon p-5 text-center max-w-md mx-auto">
-                    <h2 class="font-f1 text-xl font-bold text-white mb-1">${t().waterTitle}</h2>
-                    <p class="text-xs text-slate-400 mb-4">${t().waterGoal}</p>
+            root.innerHTML = `
+                <div class="carbon-panel p-5 text-center max-w-md mx-auto">
+                    <h2 class="font-f1 text-lg sm:text-xl font-bold text-white mb-1">${tr().waterHeader}</h2>
+                    <p class="text-xs text-slate-400 mb-4">${tr().waterSub}</p>
 
-                    <div class="font-mono text-4xl font-bold text-[#00d2be] mb-2">${ml} <span class="text-lg text-slate-400">/ ${target} мл</span></div>
-                    <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden mb-4 border border-white/10">
+                    <div class="font-mono text-4xl font-bold text-[#00d2be] mb-2">${ml} <span class="text-lg text-slate-400">/ ${goal} мл</span></div>
+                    <div class="w-full h-4 bg-slate-950 rounded-full overflow-hidden mb-4 border border-white/10">
                         <div class="h-full bg-gradient-to-r from-sky-500 to-[#00d2be] transition-all" style="width:${pct}%"></div>
                     </div>
 
-                    <div class="flex justify-center gap-2 text-2xl mb-5">
-                        ${[1,2,3,4,5,6].map(i => `<span>${i <= glasses ? '🥤' : '🫙'}</span>`).join('')}
+                    <div class="flex justify-center gap-2.5 text-2xl mb-5">
+                        ${[1, 2, 3, 4, 5, 6].map(i => `<span>${i <= cups ? '🥤' : '🫙'}</span>`).join('')}
                     </div>
 
-                    <button type="button" onclick="addWaterGlass()" class="btn-touch w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-[#00d2be] text-slate-950 font-extrabold text-sm shadow-lg">
-                        ${t().waterAddGlass}
+                    <button type="button" onclick="drinkWaterGlass()" class="btn-press w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-[#00d2be] text-slate-950 font-extrabold text-sm shadow-lg">
+                        ${tr().waterBtn}
                     </button>
                 </div>
             `;
         }
 
-        function addWaterGlass() {
-            const pilot = getActivePilot();
-            pilot.waterDate = todayISO();
-            pilot.waterMl = (pilot.waterMl || 0) + 250;
-            awardPilotPoints(pilot, 5, 10);
-            commitMutation('+5 PTS 💧');
+        function drinkWaterGlass() {
+            const p = currentPilot();
+            p.waterDate = getTodayStr();
+            p.waterMl = (p.waterMl || 0) + 250;
+            grantPoints(p, 5, 10);
+            mutateAndSync('+5 PTS 💧');
         }
 
         /* ============================================================================
-           13. TAB 6: READING TRACKER
+           13. MODULE 6: READING TRACKER
            ============================================================================ */
-        function renderReadingTab(mount) {
-            const pilot = getActivePilot();
-            const totalPages = (pilot.readingLogs || []).reduce((a, b) => a + (Number(b.pages) || 0), 0);
+        function viewReading(root) {
+            const p = currentPilot();
+            const pagesSum = (p.readingLogs || []).reduce((acc, x) => acc + (Number(x.pages) || 0), 0);
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2">
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
                     <div>
-                        <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().readingTitle}</h2>
-                        <p class="text-xs font-mono text-slate-400">Всего прочитано: <span class="text-[#ffd700] font-bold">${totalPages} стр.</span></p>
+                        <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().readingHeader}</h2>
+                        <p class="text-xs font-mono text-slate-400 mt-0.5">Всего прочитано: <span class="text-[#ffd700] font-bold">${pagesSum} стр.</span></p>
                     </div>
-                    <button type="button" onclick="openAddReadingModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs sm:text-sm">
-                        ${t().readingAddBtn}
+                    <button type="button" onclick="openNewReadingModal()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 font-extrabold text-xs sm:text-sm">
+                        ${tr().readingBtn}
                     </button>
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    ${(pilot.readingLogs || []).map(r => `
-                        <div class="card-carbon p-3.5 flex items-center justify-between">
+                    ${(p.readingLogs || []).map(r => `
+                        <div class="carbon-panel p-3.5 flex items-center justify-between">
                             <div>
-                                <div class="font-bold text-sm text-white">📖 ${escapeHtml(r.book)}</div>
+                                <div class="font-bold text-sm text-white">📖 ${esc(r.book)}</div>
                                 <div class="text-xs font-mono text-slate-400">${r.date} • ${r.pages} стр.</div>
                             </div>
                             <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-[#ffd700]">+${r.pts} PTS</span>
@@ -1414,124 +1450,124 @@
             `;
         }
 
-        function openAddReadingModal() {
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-white mb-4">${t().readingAddBtn}</h3>
+        function openNewReadingModal() {
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-white mb-4">${tr().readingBtn}</h3>
                 <div class="flex flex-col gap-3">
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Название книги / Book</label>
-                        <input id="m-rd-book" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Энциклопедия F1 / Гарри Поттер">
+                        <label class="block text-xs text-slate-400 mb-1">Книга / Book</label>
+                        <input id="inp-rd-title" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Энциклопедия F1 / Приключения">
                     </div>
                     <div>
-                        <label class="block text-xs text-slate-400 mb-1">Прочитано страниц / Pages</label>
-                        <input id="m-rd-pages" type="number" value="15" min="1" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                        <label class="block text-xs text-slate-400 mb-1">Количество страниц</label>
+                        <input id="inp-rd-pages" type="number" value="15" min="1" max="500" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                     </div>
                     <div class="flex justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                        <button type="button" onclick="submitAddReadingModal()" class="btn-touch px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${t().save}</button>
+                        <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                        <button type="button" onclick="saveNewReadingModal()" class="btn-press px-4 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-sm font-bold">${tr().save}</button>
                     </div>
                 </div>
             `);
         }
 
-        function submitAddReadingModal() {
-            const book = document.getElementById('m-rd-book').value.trim() || 'Книга';
-            const pages = Math.max(1, Number(document.getElementById('m-rd-pages').value) || 10);
+        function saveNewReadingModal() {
+            const book = document.getElementById('inp-rd-title').value.trim() || 'Книга';
+            const pages = Math.max(1, Number(document.getElementById('inp-rd-pages').value) || 10);
             const pts = Math.max(10, pages * 2);
 
-            const pilot = getActivePilot();
-            pilot.readingLogs.unshift({ id: 'rd_' + Date.now(), book, pages, pts, date: todayISO() });
-            awardPilotPoints(pilot, pts, pts * 2);
-            closeModal();
-            commitMutation(`+${pts} ${t().pts}!`);
+            const p = currentPilot();
+            p.readingLogs.unshift({ id: 'rd_' + Date.now(), book, pages, pts, date: getTodayStr() });
+            grantPoints(p, pts, pts * 2);
+            hideModal();
+            mutateAndSync(`+${pts} ${tr().pts}!`);
         }
 
         /* ============================================================================
-           14. TAB 7: LOGBOOK & 5-LEVEL MOOD TRACKER
+           14. MODULE 7: FLIGHT LOG & 5-LEVEL MOOD TRACKER
            ============================================================================ */
-        function renderJournalTab(mount) {
-            const pilot = getActivePilot();
-            const moods = t().moods;
+        function viewJournal(root) {
+            const p = currentPilot();
+            const moods = tr().moods;
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4">
-                    <h2 class="font-f1 text-lg sm:text-xl font-bold text-white mb-3">${t().journalTitle}</h2>
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4">
+                    <h2 class="font-f1 text-base sm:text-xl font-bold text-white mb-3">${tr().journalHeader}</h2>
                     <div class="grid grid-cols-5 gap-1.5 mb-3">
                         ${moods.map(m => {
-                            const sel = m.id === selectedMoodId;
+                            const active = m.id === selectedMood;
                             return `
-                                <button type="button" onclick="selectedMoodId='${m.id}'; renderAll();"
-                                    class="btn-touch p-2 rounded-xl border flex flex-col items-center justify-center text-center ${
-                                        sel ? 'bg-[#e10600]/20 border-[#e10600] text-white' : 'bg-slate-900/80 border-white/10 text-slate-400'
+                                <button type="button" onclick="selectedMood='${m.id}'; renderApp();"
+                                    class="btn-press p-2 rounded-xl border flex flex-col items-center justify-center text-center ${
+                                        active ? 'bg-[#e10600]/20 border-[#e10600] text-white' : 'bg-slate-900/80 border-white/10 text-slate-400'
                                     }">
                                     <span class="text-2xl">${m.emoji}</span>
-                                    <span class="text-[10px] font-bold mt-1 leading-tight">${m.label}</span>
+                                    <span class="text-[10px] font-bold mt-1 leading-tight">${m.text}</span>
                                 </button>
                             `;
                         }).join('')}
                     </div>
-                    <textarea id="jnl-note" rows="3" class="w-full p-3 rounded-xl bg-slate-950 border border-white/15 text-white text-sm mb-3" placeholder="Главное достижение или победа дня..."></textarea>
-                    <button type="button" onclick="saveJournalEntry()" class="btn-touch w-full py-2.5 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-sm">
-                        ${t().journalSaveBtn} (+15 PTS)
+                    <textarea id="inp-jnl-text" rows="3" class="w-full p-3 rounded-xl bg-slate-950 border border-white/15 text-white text-sm mb-3" placeholder="Чем запомнился сегодняшний заезд..."></textarea>
+                    <button type="button" onclick="saveJournalRecord()" class="btn-press w-full py-2.5 rounded-xl bg-[#00d2be] text-slate-950 font-extrabold text-sm">
+                        ${tr().journalBtn}
                     </button>
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    ${(pilot.journalLogs || []).map(entry => `
-                        <div class="card-carbon p-3.5">
+                    ${(p.journalLogs || []).map(j => `
+                        <div class="carbon-panel p-3.5">
                             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                                <span>${entry.emoji} ${escapeHtml(entry.moodLabel)}</span>
-                                <span>${entry.date}</span>
+                                <span>${j.emoji} ${esc(j.moodLabel)}</span>
+                                <span>${j.date}</span>
                             </div>
-                            <p class="text-sm text-white">${escapeHtml(entry.note)}</p>
+                            <p class="text-sm text-white">${esc(j.note)}</p>
                         </div>
                     `).join('')}
                 </div>
             `;
         }
 
-        function saveJournalEntry() {
-            const note = document.getElementById('jnl-note').value.trim();
+        function saveJournalRecord() {
+            const note = document.getElementById('inp-jnl-text').value.trim();
             if (!note) return;
-            const moodObj = t().moods.find(m => m.id === selectedMoodId) || t().moods[1];
-            const pilot = getActivePilot();
-            pilot.journalLogs.unshift({
+            const mood = tr().moods.find(m => m.id === selectedMood) || tr().moods[1];
+            const p = currentPilot();
+            p.journalLogs.unshift({
                 id: 'jnl_' + Date.now(),
-                emoji: moodObj.emoji,
-                moodLabel: moodObj.label,
+                emoji: mood.emoji,
+                moodLabel: mood.text,
                 note,
-                date: todayISO()
+                date: getTodayStr()
             });
-            awardPilotPoints(pilot, 15, 30);
-            commitMutation('+15 PTS 📓');
+            grantPoints(p, 15, 30);
+            mutateAndSync('+15 PTS 📓');
         }
 
         /* ============================================================================
-           15. TAB 8: GRAND PRIX CALENDAR & CHAMPIONSHIP STANDINGS
+           15. MODULE 8: GRAND PRIX CALENDAR & CHAMPIONSHIP STANDINGS
            ============================================================================ */
-        function renderCalendarTab(mount) {
-            const sortedPilots = [...appState.pilots].sort((a, b) => (b.xp || 0) - (a.xp || 0));
-            const activeXp = getActivePilot().xp || 0;
+        function viewCalendar(root) {
+            const standings = [...state.pilots].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+            const curXp = currentPilot().xp || 0;
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4">
-                    <h2 class="font-f1 text-lg sm:text-xl font-bold text-white mb-3">${t().calTitle}</h2>
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4">
+                    <h2 class="font-f1 text-base sm:text-xl font-bold text-white mb-3">${tr().calHeader}</h2>
                     <div class="flex flex-col gap-2.5">
-                        ${sortedPilots.map((p, idx) => {
-                            const team = F1_TEAMS[p.teamId] || F1_TEAMS.ferrari;
+                        ${standings.map((p, idx) => {
+                            const team = CONSTRUCTORS[p.teamId] || CONSTRUCTORS.ferrari;
                             return `
                                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-white/10">
                                     <div class="flex items-center gap-3">
-                                        <span class="font-f1 font-bold text-lg w-6 text-center ${idx === 0 ? 'text-[#ffd700]' : 'text-slate-400'}">P${idx + 1}</span>
-                                        ${team.svg}
+                                        <span class="font-f1 font-black text-lg w-7 text-center ${idx === 0 ? 'text-[#ffd700]' : 'text-slate-400'}">P${idx + 1}</span>
+                                        ${team.badge}
                                         <div>
-                                            <div class="font-bold text-sm text-white">${escapeHtml(p.name)}</div>
+                                            <div class="font-bold text-sm text-white">${esc(p.name)}</div>
                                             <div class="text-xs font-mono text-slate-400">${team.name}</div>
                                         </div>
                                     </div>
                                     <div class="text-right font-mono">
                                         <div class="font-bold text-sm text-[#00d2be]">${p.xp || 0} XP</div>
-                                        <div class="text-xs text-[#ffd700]">${p.pts} ${t().pts}</div>
+                                        <div class="text-xs text-[#ffd700]">${p.pts} ${tr().pts}</div>
                                     </div>
                                 </div>
                             `;
@@ -1540,15 +1576,15 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    ${(appState.gpEvents || []).map(gp => {
-                        const unlocked = activeXp >= gp.targetPts;
+                    ${(state.gpEvents || []).map(gp => {
+                        const done = curXp >= gp.targetPts;
                         return `
-                            <div class="card-carbon p-4 border ${unlocked ? 'border-emerald-500/50' : 'border-white/10'}">
+                            <div class="carbon-panel p-4 border ${done ? 'border-emerald-500/50' : 'border-white/10'}">
                                 <div class="flex items-center justify-between mb-1">
                                     <span class="text-xs font-mono text-[#e10600] font-bold">ROUND ${gp.round}</span>
-                                    <span class="text-xs font-mono ${unlocked ? 'text-emerald-400' : 'text-slate-400'}">${unlocked ? '🏆 ПРОЙДЕНО' : `Цель: ${gp.targetPts} XP`}</span>
+                                    <span class="text-xs font-mono ${done ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${done ? '🏆 ПРОЙДЕНО' : `Цель: ${gp.targetPts} XP`}</span>
                                 </div>
-                                <div class="font-bold text-sm text-white">${escapeHtml(gp.name)}</div>
+                                <div class="font-bold text-sm text-white">${esc(gp.name)}</div>
                             </div>
                         `;
                     }).join('')}
@@ -1557,144 +1593,139 @@
         }
 
         /* ============================================================================
-           16. TAB 9: PADDOCK REWARDS STORE
+           16. MODULE 9: PADDOCK REWARDS STORE
            ============================================================================ */
-        function renderShopTab(mount) {
-            const pilot = getActivePilot();
+        function viewShop(root) {
+            const p = currentPilot();
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4 flex items-center justify-between">
-                    <h2 class="font-f1 text-lg sm:text-xl font-bold text-white">${t().shopTitle}</h2>
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4 flex items-center justify-between">
+                    <h2 class="font-f1 text-base sm:text-xl font-bold text-white">${tr().shopHeader}</h2>
                     <span class="font-mono font-bold text-sm px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[#ffd700]">
-                        ${pilot.pts} ${t().pts}
+                        ${p.pts} ${tr().pts}
                     </span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-                    ${(appState.rewards || []).map(rew => {
-                        const canAfford = pilot.pts >= rew.cost;
+                    ${(state.rewards || []).map(rew => {
+                        const ok = p.pts >= rew.cost;
                         return `
-                            <div class="card-carbon p-4 flex items-center justify-between gap-3">
-                                <div class="font-bold text-sm text-white">${escapeHtml(rew.title)}</div>
-                                <button type="button" onclick="redeemReward('${rew.id}')" ${canAfford ? '' : 'disabled'}
-                                    class="btn-touch shrink-0 px-3.5 py-2 rounded-xl font-mono font-bold text-xs ${
-                                        canAfford
+                            <div class="carbon-panel p-4 flex items-center justify-between gap-3">
+                                <div class="font-bold text-sm text-white">${esc(rew.title)}</div>
+                                <button type="button" onclick="buyPaddockReward('${rew.id}')" ${ok ? '' : 'disabled'}
+                                    class="btn-press shrink-0 px-3.5 py-2 rounded-xl font-mono font-bold text-xs ${
+                                        ok
                                             ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow'
                                             : 'bg-slate-800 text-slate-500 cursor-not-allowed'
                                     }">
-                                    ${rew.cost} ${t().pts}
+                                    ${rew.cost} ${tr().pts}
                                 </button>
                             </div>
                         `;
                     }).join('')}
                 </div>
 
-                <h3 class="font-f1 font-bold text-base text-[#00d2be] mb-2.5">${t().shopClaimedTitle}</h3>
+                <h3 class="font-f1 font-bold text-sm sm:text-base text-[#00d2be] mb-2.5">${tr().shopOwned}</h3>
                 <div class="flex flex-col gap-2">
-                    ${(pilot.claimedRewards || []).map(c => `
-                        <div class="card-carbon p-3 flex items-center justify-between">
+                    ${(p.claimedRewards || []).map(c => `
+                        <div class="carbon-panel p-3.5 flex items-center justify-between">
                             <div>
-                                <div class="font-bold text-sm text-white">${escapeHtml(c.title)}</div>
+                                <div class="font-bold text-sm text-white">${esc(c.title)}</div>
                                 <div class="text-xs font-mono text-slate-400">${c.date}</div>
                             </div>
-                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">🎟️ ACTIVE</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-bold">🎟️ VIP PASS</span>
                         </div>
                     `).join('')}
                 </div>
             `;
         }
 
-        function redeemReward(rewId) {
-            const pilot = getActivePilot();
-            const rew = appState.rewards.find(x => x.id === rewId);
-            if (!rew || pilot.pts < rew.cost) return;
-
-            pilot.pts -= rew.cost;
-            pilot.claimedRewards.unshift({
-                id: 'cl_' + Date.now(),
-                title: rew.title,
-                date: todayISO()
-            });
-            commitMutation(`🎟️ ${rew.title}`);
+        function buyPaddockReward(rewId) {
+            const p = currentPilot();
+            const rew = state.rewards.find(x => x.id === rewId);
+            if (!rew || p.pts < rew.cost) return;
+            p.pts -= rew.cost;
+            p.claimedRewards.unshift({ id: 'cl_' + Date.now(), title: rew.title, date: getTodayStr() });
+            mutateAndSync(`🎟️ ${rew.title}`);
         }
 
         /* ============================================================================
-           17. TAB 10: PARENT COMMAND CENTER (PIN / MATH GATE)
+           17. MODULE 10: PARENT COMMAND CENTER (MATH / PIN PROTECTED)
            ============================================================================ */
-        function generateMathGate() {
-            const a = Math.floor(Math.random() * 12) + 6;
-            const b = Math.floor(Math.random() * 12) + 5;
-            mathChallenge = { a, b, ans: a + b };
+        function resetMathChallenge() {
+            const a = Math.floor(Math.random() * 11) + 6;
+            const b = Math.floor(Math.random() * 11) + 5;
+            mathGate = { a, b, ans: a + b };
         }
 
-        function renderParentTab(mount) {
-            if (!parentUnlocked) {
-                mount.innerHTML = `
-                    <div class="card-carbon p-5 max-w-md mx-auto text-center">
+        function viewParent(root) {
+            if (!isParentUnlocked) {
+                root.innerHTML = `
+                    <div class="carbon-panel p-6 max-w-md mx-auto text-center">
                         <div class="text-3xl mb-2">🔒</div>
-                        <h2 class="font-f1 text-lg font-bold text-white mb-2">${t().parentTitle}</h2>
-                        <p class="text-xs text-slate-400 mb-4">${t().parentLockHint}</p>
-                        <div class="font-mono text-xl font-bold text-[#ffd700] mb-3">${mathChallenge.a} + ${mathChallenge.b} = ?</div>
-                        <input id="parent-gate-input" type="password" inputmode="numeric" class="w-full text-center font-mono text-lg px-4 py-2.5 rounded-xl bg-slate-950 border border-white/20 text-white mb-3" placeholder="Ответ или PIN">
-                        <button type="button" onclick="verifyParentUnlock()" class="btn-touch w-full py-2.5 rounded-xl bg-[#e10600] text-white font-bold text-sm">
-                            ${t().parentUnlockBtn}
+                        <h2 class="font-f1 text-lg font-bold text-white mb-2">${tr().parentHeader}</h2>
+                        <p class="text-xs text-slate-400 mb-4">${tr().parentGateText}</p>
+                        <div class="font-mono text-2xl font-bold text-[#ffd700] mb-3">${mathGate.a} + ${mathGate.b} = ?</div>
+                        <input id="inp-parent-pin" type="password" inputmode="numeric" class="w-full text-center font-mono text-lg px-4 py-2.5 rounded-xl bg-slate-950 border border-white/20 text-white mb-3" placeholder="Ответ или PIN">
+                        <button type="button" onclick="checkParentPin()" class="btn-press w-full py-2.5 rounded-xl bg-[#e10600] text-white font-bold text-sm">
+                            ${tr().parentUnlock}
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            mount.innerHTML = `
-                <div class="card-carbon p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="font-f1 text-lg sm:text-xl font-bold text-[#ffd700]">🛡️ ${t().parentTitle}</h2>
+            root.innerHTML = `
+                <div class="carbon-panel p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-f1 text-base sm:text-xl font-bold text-[#ffd700]">🛡️ ${tr().parentHeader}</h2>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="openHwImportModal()" class="btn-touch px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">
-                            ${t().hwImportBtn}
+                        <button type="button" onclick="openBulkHwModal()" class="btn-press px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">
+                            ${tr().hwImportBtn}
                         </button>
-                        <button type="button" onclick="forceCloudPull()" class="btn-touch px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-emerald-400 font-bold text-xs">
-                            🔄 Pull Cloud
+                        <button type="button" onclick="forceCloudRefresh()" class="btn-press px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-emerald-400 font-bold text-xs">
+                            🔄 Загрузить из облака
                         </button>
-                        <button type="button" onclick="pushStateToFirebase()" class="btn-touch px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-sky-400 font-bold text-xs">
-                            ☁️ Push Cloud
+                        <button type="button" onclick="pushToCloud()" class="btn-press px-3 py-2 rounded-xl bg-slate-800 border border-white/15 text-sky-400 font-bold text-xs">
+                            ☁️ Отправить в облако
                         </button>
-                        <button type="button" onclick="parentUnlocked=false; renderAll();" class="btn-touch px-3 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">
+                        <button type="button" onclick="isParentUnlocked=false; renderApp();" class="btn-press px-3 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">
                             🔒 Выйти
                         </button>
                     </div>
                 </div>
 
-                <!-- Pilot Profile Editors -->
+                <!-- Pilot Profile Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4">
-                    ${appState.pilots.map(p => `
-                        <div class="card-carbon p-4">
-                            <div class="font-f1 font-bold text-sm text-[#00d2be] mb-2">Пилот: ${escapeHtml(p.name)}</div>
+                    ${state.pilots.map(p => `
+                        <div class="carbon-panel p-4">
+                            <div class="font-f1 font-bold text-sm text-[#00d2be] mb-2.5">Пилот: ${esc(p.name)}</div>
                             <div class="flex flex-col gap-2">
-                                <input id="p-name-${p.id}" type="text" value="${escapeHtml(p.name)}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
+                                <input id="ed-name-${p.id}" type="text" value="${esc(p.name)}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-sm">
                                 <div class="grid grid-cols-2 gap-2">
-                                    <select id="p-team-${p.id}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs">
-                                        ${Object.values(F1_TEAMS).map(tm => `<option value="${tm.id}" ${tm.id === p.teamId ? 'selected' : ''}>${tm.name}</option>`).join('')}
+                                    <select id="ed-team-${p.id}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-xs">
+                                        ${Object.values(CONSTRUCTORS).map(tm => `<option value="${tm.id}" ${tm.id === p.teamId ? 'selected' : ''}>${tm.name}</option>`).join('')}
                                     </select>
-                                    <input id="p-pts-${p.id}" type="number" value="${p.pts}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                                    <input id="ed-pts-${p.id}" type="number" value="${p.pts}" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                                 </div>
-                                <button type="button" onclick="savePilotSettings('${p.id}')" class="btn-touch py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs">
-                                    ${t().save}
+                                <button type="button" onclick="applyPilotEdits('${p.id}')" class="btn-press py-2 rounded-xl bg-[#00d2be] text-slate-950 font-bold text-xs">
+                                    ${tr().save}
                                 </button>
                             </div>
                         </div>
                     `).join('')}
                 </div>
 
-                <!-- Paddock Rewards & PIN Management -->
-                <div class="card-carbon p-4 sm:p-5">
+                <!-- Paddock Rewards & PIN -->
+                <div class="carbon-panel p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="font-f1 font-bold text-base text-white">🎁 Награды Паддока и PIN-код</h3>
-                        <button type="button" onclick="openAddRewardModal()" class="btn-touch px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+ Приз</button>
+                        <h3 class="font-f1 font-bold text-base text-white">🎁 Награды Паддока и PIN</h3>
+                        <button type="button" onclick="openNewRewardModal()" class="btn-press px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+ Добавить приз</button>
                     </div>
                     <div class="flex flex-col gap-2 mb-4">
-                        ${appState.rewards.map(r => `
+                        ${state.rewards.map(r => `
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm">
-                                <span>${escapeHtml(r.title)} (<b class="text-[#ffd700] font-mono">${r.cost} PTS</b>)</span>
-                                <button type="button" onclick="deleteReward('${r.id}')" class="text-red-400 text-xs font-bold px-2 py-1">✕</button>
+                                <span>${esc(r.title)} (<b class="text-[#ffd700] font-mono">${r.cost} PTS</b>)</span>
+                                <button type="button" onclick="removeReward('${r.id}')" class="text-red-400 text-xs font-bold px-2 py-1">✕</button>
                             </div>
                         `).join('')}
                     </div>
@@ -1702,157 +1733,157 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
                         <div class="flex items-center gap-2">
                             <span class="text-xs text-slate-400">PIN:</span>
-                            <input id="parent-new-pin" type="text" maxlength="6" value="${escapeHtml(appState.parentPin)}" class="w-24 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-white font-mono text-sm">
-                            <button type="button" onclick="updateParentPin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">${t().save}</button>
+                            <input id="ed-parent-pin" type="text" maxlength="6" value="${esc(state.parentPin)}" class="w-24 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-white font-mono text-sm">
+                            <button type="button" onclick="saveNewParentPin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">${tr().save}</button>
                         </div>
-                        <button type="button" onclick="restoreStarterDemoData()" class="px-3 py-1.5 rounded-lg bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-semibold">
-                            🔄 Восстановить стартовые задания
+                        <button type="button" onclick="resetStarterPresets()" class="px-3 py-1.5 rounded-lg bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-semibold">
+                            🔄 Сбросить стартовые задания
                         </button>
                     </div>
                 </div>
             `;
         }
 
-        function verifyParentUnlock() {
-            const val = (document.getElementById('parent-gate-input').value || '').trim();
-            if (val === String(mathChallenge.ans) || val === String(appState.parentPin)) {
-                parentUnlocked = true;
-                renderAll();
+        function checkParentPin() {
+            const val = (document.getElementById('inp-parent-pin').value || '').trim();
+            if (val === String(mathGate.ans) || val === String(state.parentPin)) {
+                isParentUnlocked = true;
+                renderApp();
             } else {
-                generateMathGate();
-                showToast('Неверный код или ответ / Wrong PIN', true);
-                renderAll();
+                resetMathChallenge();
+                notifyToast('Неверный ответ или PIN-код', true);
+                renderApp();
             }
         }
 
-        function savePilotSettings(pilotId) {
-            const pilot = appState.pilots.find(x => x.id === pilotId);
-            if (!pilot) return;
-            pilot.name = document.getElementById(`p-name-${pilotId}`).value.trim() || pilot.name;
-            pilot.teamId = document.getElementById(`p-team-${pilotId}`).value;
-            pilot.pts = Math.max(0, Number(document.getElementById(`p-pts-${pilotId}`).value) || 0);
-            commitMutation(t().save);
+        function applyPilotEdits(id) {
+            const p = state.pilots.find(x => x.id === id);
+            if (!p) return;
+            p.name = document.getElementById(`ed-name-${id}`).value.trim() || p.name;
+            p.teamId = document.getElementById(`ed-team-${id}`).value;
+            p.pts = Math.max(0, Number(document.getElementById(`ed-pts-${id}`).value) || 0);
+            mutateAndSync(tr().save);
         }
 
-        function openAddRewardModal() {
-            openModal(`
+        function openNewRewardModal() {
+            showModal(`
                 <h3 class="font-f1 text-lg font-bold text-white mb-4">+ Новый приз в Паддок</h3>
                 <div class="flex flex-col gap-3">
-                    <input id="m-rew-title" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Например: 🍕 Пицца в пятницу">
-                    <input id="m-rew-cost" type="number" value="100" min="10" max="5000" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
+                    <input id="inp-rew-name" type="text" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm" placeholder="Например: 🍕 Семейная пицца">
+                    <input id="inp-rew-cost" type="number" value="100" min="10" max="5000" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-mono">
                     <div class="flex justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeModal()" class="btn-touch px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${t().cancel}</button>
-                        <button type="button" onclick="submitAddRewardModal()" class="btn-touch px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-sm font-bold">${t().save}</button>
+                        <button type="button" onclick="hideModal()" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${tr().cancel}</button>
+                        <button type="button" onclick="saveNewRewardModal()" class="btn-press px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-sm font-bold">${tr().save}</button>
                     </div>
                 </div>
             `);
         }
 
-        function submitAddRewardModal() {
-            const title = document.getElementById('m-rew-title').value.trim();
-            const cost = Math.max(5, Number(document.getElementById('m-rew-cost').value) || 100);
+        function saveNewRewardModal() {
+            const title = document.getElementById('inp-rew-name').value.trim();
+            const cost = Math.max(5, Number(document.getElementById('inp-rew-cost').value) || 100);
             if (!title) return;
-            appState.rewards.push({ id: 'rew_' + Date.now(), title, cost });
-            closeModal();
-            commitMutation();
+            state.rewards.push({ id: 'rew_' + Date.now(), title, cost });
+            hideModal();
+            mutateAndSync();
         }
 
-        function deleteReward(rewId) {
-            appState.rewards = appState.rewards.filter(x => x.id !== rewId);
-            commitMutation();
+        function removeReward(id) {
+            state.rewards = state.rewards.filter(x => x.id !== id);
+            mutateAndSync();
         }
 
-        function updateParentPin() {
-            const newPin = document.getElementById('parent-new-pin').value.trim();
-            if (newPin.length >= 4) {
-                appState.parentPin = newPin;
-                commitMutation('PIN ' + t().save);
+        function saveNewParentPin() {
+            const pin = document.getElementById('ed-parent-pin').value.trim();
+            if (pin.length >= 4) {
+                state.parentPin = pin;
+                mutateAndSync('PIN обновлён!');
             }
         }
 
-        function restoreStarterDemoData() {
-            appState.pilots.forEach(p => {
-                p.tasks = buildStarterTasks();
-                p.homework = buildStarterHomework();
+        function resetStarterPresets() {
+            state.pilots.forEach(p => {
+                p.tasks = createDefaultTasks();
+                p.homework = createDefaultHomework();
             });
-            commitMutation('Восстановлено!');
+            mutateAndSync('Стартовые задания восстановлены!');
         }
 
         /* ============================================================================
-           18. BACKUP MODAL (MANUAL JSON EXPORT / IMPORT FALLBACK)
+           18. BACKUP & MANUAL SYNC MODAL
            ============================================================================ */
-        function openBackupModal() {
-            const jsonStr = JSON.stringify(appState);
-            openModal(`
-                <h3 class="font-f1 text-lg font-bold text-white mb-2">☁️ Firebase Cloud & Резервная копия</h3>
-                <p class="text-xs text-slate-400 mb-3">База подключена напрямую: <span class="font-mono text-[#00d2be]">f1-tracker-40ee5-default-rtdb</span>. Ниже можно скопировать резервный JSON-код.</p>
-                <textarea id="m-backup-json" rows="4" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/15 text-xs font-mono text-slate-300 mb-3">${escapeHtml(jsonStr)}</textarea>
+        function openSyncBackupModal() {
+            const encoded = JSON.stringify(state);
+            showModal(`
+                <h3 class="font-f1 text-lg font-bold text-white mb-2">📲 Облако Firebase & Резервный обмен</h3>
+                <p class="text-xs text-slate-400 mb-3">Синхронизация через базу <span class="font-mono text-[#00d2be]">f1-tracker-40ee5-default-rtdb</span> работает автоматически каждые 3 секунды. При отсутствии интернета можно передать код вручную:</p>
+                <textarea id="txt-sync-json" rows="4" class="w-full p-2.5 rounded-xl bg-slate-950 border border-white/15 text-xs font-mono text-slate-300 mb-3">${esc(encoded)}</textarea>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <button type="button" onclick="copyBackupJson()" class="btn-touch px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">📋 Копировать</button>
-                    <button type="button" onclick="importBackupJson()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-xs font-bold">📥 Загрузить JSON</button>
-                    <button type="button" onclick="closeModal()" class="btn-touch px-3.5 py-2 rounded-xl bg-[#e10600] text-white text-xs font-bold">OK</button>
+                    <button type="button" onclick="copySyncCode()" class="btn-press px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">📋 Скопировать код</button>
+                    <button type="button" onclick="applySyncCode()" class="btn-press px-3.5 py-2 rounded-xl bg-[#00d2be] text-slate-950 text-xs font-bold">📥 Вставить код</button>
+                    <button type="button" onclick="hideModal()" class="btn-press px-3.5 py-2 rounded-xl bg-[#e10600] text-white text-xs font-bold">Закрыть</button>
                 </div>
             `);
         }
 
-        function copyBackupJson() {
-            const ta = document.getElementById('m-backup-json');
-            ta.select();
+        function copySyncCode() {
+            const area = document.getElementById('txt-sync-json');
+            area.select();
             document.execCommand('copy');
-            showToast('JSON скопирован!');
+            notifyToast('Код скопирован!');
         }
 
-        function importBackupJson() {
+        function applySyncCode() {
             try {
-                const parsed = JSON.parse(document.getElementById('m-backup-json').value);
-                appState = sanitizeState(parsed);
-                closeModal();
-                commitMutation('JSON загружен!');
+                const obj = JSON.parse(document.getElementById('txt-sync-json').value);
+                state = normalizeState(obj);
+                hideModal();
+                mutateAndSync('Данные загружены!');
             } catch (e) {
-                showToast('Ошибка формата JSON', true);
+                notifyToast('Неверный формат кода', true);
             }
         }
 
         /* ============================================================================
-           19. MASTER RENDER & BACKGROUND POLLING LOOP (EVERY 3 SECONDS)
+           19. MASTER RENDER & AUTOMATIC CLOUD POLLING LOOP
            ============================================================================ */
-        function renderAll() {
-            renderHeaderAndNav();
-            const mount = document.getElementById('tab-content-mount');
-            if (!mount) return;
+        function renderApp() {
+            renderChrome();
+            const viewport = document.getElementById('app-viewport');
+            if (!viewport) return;
 
             switch (activeTab) {
-                case 'tasks': renderTasksTab(mount); break;
-                case 'homework': renderHomeworkTab(mount); break;
-                case 'tests': renderTestsTab(mount); break;
-                case 'sport': renderSportTab(mount); break;
-                case 'water': renderWaterTab(mount); break;
-                case 'reading': renderReadingTab(mount); break;
-                case 'journal': renderJournalTab(mount); break;
-                case 'calendar': renderCalendarTab(mount); break;
-                case 'shop': renderShopTab(mount); break;
-                case 'parent': renderParentTab(mount); break;
-                default: renderTasksTab(mount);
+                case 'tasks': viewTasks(viewport); break;
+                case 'homework': viewHomework(viewport); break;
+                case 'tests': viewTests(viewport); break;
+                case 'sport': viewSport(viewport); break;
+                case 'water': viewWater(viewport); break;
+                case 'reading': viewReading(viewport); break;
+                case 'journal': viewJournal(viewport); break;
+                case 'calendar': viewCalendar(viewport); break;
+                case 'shop': viewShop(viewport); break;
+                case 'parent': viewParent(viewport); break;
+                default: viewTasks(viewport);
             }
         }
 
         window.onload = function () {
-            generateMathGate();
-            renderAll();
+            resetMathChallenge();
+            renderApp();
 
-            // Initial pull from Firebase Realtime Database
-            pullStateFromFirebase(true);
+            // Initial sync with Firebase Realtime Database
+            pullFromCloud(true);
 
-            // Auto-poll every 3 seconds when screen is active
+            // Poll every 3 seconds for real-time updates across family phones
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
-                    pullStateFromFirebase(false);
+                    pullFromCloud(false);
                 }
             }, 3000);
 
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
-                    pullStateFromFirebase(false);
+                    pullFromCloud(false);
                 }
             });
         };
