@@ -13,14 +13,12 @@
        ===================================================================== */
     :root {
       --bg-base: #070b14;
-      --bg-surface: rgba(16, 23, 39, 0.92);
-      --bg-surface-solid: #101727;
-      --bg-elevated: rgba(25, 36, 61, 0.95);
-      --border-subtle: rgba(56, 189, 248, 0.22);
+      --bg-surface: rgba(15, 22, 38, 0.94);
+      --border-subtle: rgba(56, 189, 248, 0.24);
       --text-main: #ffffff;
       --text-muted: #94a3b8;
       --accent: #ff1e38;
-      --accent-glow: rgba(255, 30, 56, 0.55);
+      --accent-glow: rgba(255, 30, 56, 0.52);
       --accent-cyan: #00e5ff;
       --accent-gold: #ffd60a;
       --accent-lime: #10b981;
@@ -37,6 +35,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       min-height: 100vh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-base);
@@ -44,9 +43,9 @@
       overflow-x: hidden;
       line-height: 1.45;
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(255, 30, 56, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 90% 12%, rgba(0, 229, 255, 0.22) 0%, transparent 44%),
-        radial-gradient(circle at 50% 92%, rgba(255, 214, 10, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 12% 6%, rgba(255, 30, 56, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(0, 229, 255, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 10, 0.16) 0%, transparent 48%),
         linear-gradient(45deg, #0b1120 25%, transparent 25%),
         linear-gradient(-45deg, #0b1120 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, #0b1120 75%),
@@ -65,11 +64,11 @@
        ===================================================================== */
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 18px var(--accent-glow); }
-      50% { box-shadow: 0 0 34px var(--accent-glow), 0 0 12px rgba(0, 229, 255, 0.35); }
+      50% { box-shadow: 0 0 32px var(--accent-glow), 0 0 12px rgba(0, 229, 255, 0.35); }
     }
 
     @keyframes slideInUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -95,15 +94,43 @@
     }
 
     .animate-view {
-      animation: slideInUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .glow-active {
       animation: pulseGlow 2.4s infinite ease-in-out;
     }
 
+    .drs-glow {
+      animation: drsPulse 1.6s infinite ease-in-out;
+    }
+
+    .float-xp {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd60a, #ff5400);
+      color: #070b14;
+      box-shadow: 0 10px 26px rgba(255, 214, 10, 0.55);
+      animation: floatScore 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
     /* =====================================================================
-       3. F1 GRAND PRIX PADDOCK COMMAND HEADER & START LIGHTS GANTRY
+       3. F1 PADDOCK COMMAND HEADER & 5 START LIGHTS GANTRY
        ===================================================================== */
     .container {
       width: 100%;
@@ -116,14 +143,15 @@
       position: sticky;
       top: 0;
       z-index: 45;
+      width: 100%;
       background:
         radial-gradient(circle at 12% 0%, rgba(255, 30, 56, 0.34), transparent 45%),
         radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.28), transparent 45%),
-        linear-gradient(180deg, rgba(10, 15, 29, 0.97) 0%, rgba(7, 11, 20, 0.96) 100%);
+        linear-gradient(180deg, rgba(10, 15, 29, 0.98) 0%, rgba(7, 11, 20, 0.97) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1.5px solid rgba(0, 229, 255, 0.32);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
     }
 
     .header-accent-stripe {
@@ -136,33 +164,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0 8px;
+      gap: 6px;
+      padding: 9px 0 8px;
+      width: 100%;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       flex: 1;
     }
 
     .brand-logo {
       position: relative;
-      width: 46px;
-      height: 36px;
-      border-radius: 11px;
+      width: 42px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #ff1e38 0%, #b91c1c 100%);
-      border: 1.5px solid rgba(255, 214, 10, 0.75);
-      box-shadow: 0 0 18px rgba(255, 30, 56, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(255, 214, 10, 0.78);
+      box-shadow: 0 0 16px rgba(255, 30, 56, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Chakra Petch', sans-serif;
       font-style: italic;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: #ffffff;
       flex-shrink: 0;
       overflow: hidden;
@@ -171,10 +200,10 @@
     .brand-logo::after {
       content: '';
       position: absolute;
-      right: -4px;
+      right: -3px;
       top: 0;
       bottom: 0;
-      width: 10px;
+      width: 9px;
       background-image:
         linear-gradient(45deg, rgba(255,255,255,0.35) 25%, transparent 25%),
         linear-gradient(-45deg, rgba(255,255,255,0.35) 25%, transparent 25%),
@@ -187,10 +216,13 @@
     .brand-title {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 900;
-      font-size: 0.96rem;
-      letter-spacing: 0.03em;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
       margin: 0;
-      line-height: 1.12;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       background: linear-gradient(90deg, #ffffff 0%, #ffd60a 58%, #00e5ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -198,23 +230,26 @@
 
     @media (min-width: 480px) {
       .brand-title {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
       }
     }
 
     .brand-sub {
       margin: 2px 0 0;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       color: #cbd5e1;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .paddock-live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #10b981;
       box-shadow: 0 0 8px #10b981;
@@ -224,18 +259,18 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .icon-action-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1.5px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -249,25 +284,56 @@
       box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
     }
 
+    .cloud-sync-pill {
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cloud-sync-pill.syncing {
+      border-color: rgba(255, 214, 10, 0.65);
+      background: rgba(255, 214, 10, 0.18);
+      color: #fde047;
+    }
+
+    .cloud-sync-pill.offline {
+      border-color: rgba(255, 30, 56, 0.65);
+      background: rgba(255, 30, 56, 0.2);
+      color: #fca5a5;
+    }
+
     .pill-group {
       display: inline-flex;
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 2px;
-      gap: 2px;
+      gap: 1px;
     }
 
     .pill-btn {
-      height: 28px;
-      padding: 0 7px;
+      height: 26px;
+      padding: 0 6px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: #94a3b8;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -275,7 +341,7 @@
     .pill-btn.active-lang {
       background: linear-gradient(135deg, #00e5ff, #3b82f6);
       color: #070b14;
-      box-shadow: 0 2px 10px rgba(0, 229, 255, 0.45);
+      box-shadow: 0 2px 8px rgba(0, 229, 255, 0.45);
     }
 
     .pill-btn.active-period {
@@ -284,7 +350,7 @@
     }
 
     .f1-gantry-bar {
-      background: linear-gradient(90deg, rgba(255, 30, 56, 0.12) 0%, rgba(7, 11, 20, 0.95) 25%, rgba(7, 11, 20, 0.95) 75%, rgba(0, 229, 255, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(255, 30, 56, 0.14) 0%, rgba(7, 11, 20, 0.96) 25%, rgba(7, 11, 20, 0.96) 75%, rgba(0, 229, 255, 0.14) 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       padding: 6px 10px 7px;
       display: flex;
@@ -293,11 +359,7 @@
       gap: 10px;
       cursor: pointer;
       user-select: none;
-      transition: background 0.2s ease;
-    }
-
-    .f1-gantry-bar:hover {
-      background: linear-gradient(90deg, rgba(255, 30, 56, 0.2) 0%, rgba(17, 24, 39, 0.98) 50%, rgba(0, 229, 255, 0.2) 100%);
+      width: 100%;
     }
 
     .gantry-pods {
@@ -364,56 +426,29 @@
       color: #6ee7b7;
     }
 
-    .drs-glow {
-      animation: drsPulse 1.6s infinite ease-in-out;
-    }
-
-    .float-xp {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 900;
-      font-size: 1.08rem;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ffd60a, #ff5400);
-      color: #070b14;
-      box-shadow: 0 10px 26px rgba(255, 214, 10, 0.55);
-      animation: floatScore 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9998;
-    }
-
     /* =====================================================================
-       4. TOP PROFILE SWITCHER BAR (CHILD 1, CHILD 2 + TEAM RADIO)
+       4. COCKPIT DECK: BOTH PILOTS SIDE-BY-SIDE + TEAM RADIO BELOW
        ===================================================================== */
-    .profiles-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .cockpit-deck {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      margin: 14px 0 12px;
+      margin: 12px 0 14px;
+      width: 100%;
     }
 
-    @media (min-width: 760px) {
-      .profiles-bar {
-        grid-template-columns: 1.15fr 1.15fr 1.3fr;
-        gap: 14px;
-      }
+    .pilots-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
     }
 
     .profile-card {
       position: relative;
       border-radius: var(--radius-xl);
       padding: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.16);
       background: var(--bg-surface);
       backdrop-filter: blur(12px);
       display: flex;
@@ -423,24 +458,25 @@
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       min-width: 0;
+      width: 100%;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .profile-card {
         flex-direction: row;
         align-items: center;
-        padding: 13px 14px;
-        gap: 10px;
+        padding: 14px 16px;
+        gap: 12px;
       }
     }
 
     .profile-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .profile-card.selected {
-      transform: scale(1.015);
+      transform: scale(1.012);
     }
 
     .profile-top-mobile {
@@ -451,16 +487,31 @@
       width: 100%;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .profile-top-mobile {
         width: auto;
         justify-content: flex-start;
       }
     }
 
+    .avatar-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
     .profile-body {
       width: 100%;
       min-width: 0;
+      flex: 1;
     }
 
     .profile-name-row {
@@ -474,8 +525,8 @@
     .profile-name {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 900;
-      font-size: 1.08rem;
-      line-height: 1.2;
+      font-size: 1.12rem;
+      line-height: 1.18;
       color: #ffffff;
       word-break: break-word;
       overflow-wrap: anywhere;
@@ -507,7 +558,7 @@
       margin-top: 5px;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #ffd60a;
     }
 
@@ -515,7 +566,7 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
       font-size: 1rem;
@@ -527,22 +578,33 @@
       transition: all 0.2s ease;
     }
 
-    @media (min-width: 640px) {
-      .gear-btn.desktop-gear {
-        display: inline-flex;
-      }
-      .gear-btn.mobile-gear {
-        display: none;
-      }
+    .gear-btn:hover {
+      background: rgba(0, 229, 255, 0.25);
+      border-color: #00e5ff;
+      transform: rotate(35deg);
     }
 
-    @media (max-width: 639px) {
-      .gear-btn.desktop-gear {
-        display: none;
-      }
-      .gear-btn.mobile-gear {
-        display: inline-flex;
-      }
+    @media (min-width: 680px) {
+      .gear-btn.desktop-gear { display: inline-flex; }
+      .gear-btn.mobile-gear { display: none; }
+    }
+
+    @media (max-width: 679px) {
+      .gear-btn.desktop-gear { display: none; }
+      .gear-btn.mobile-gear { display: inline-flex; }
+    }
+
+    /* F1 TEAM RADIO WIDGET */
+    .team-radio-card {
+      width: 100%;
+      border-radius: var(--radius-xl);
+      padding: 12px 15px;
+      border: 1.5px solid rgba(0, 229, 255, 0.35);
+      background: linear-gradient(135deg, rgba(13, 20, 38, 0.96) 0%, rgba(25, 16, 36, 0.95) 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(0, 229, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .radio-top-row {
@@ -575,7 +637,7 @@
     .radio-driver-lbl {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -611,20 +673,20 @@
     }
 
     .radio-quote-text {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       font-style: italic;
       color: #f8fafc;
-      line-height: 1.32;
+      line-height: 1.35;
       flex: 1;
       min-width: 0;
     }
 
     .radio-next-btn {
       height: 34px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 10px;
-      border: 1px solid rgba(0, 229, 255, 0.45);
+      border: 1px solid rgba(0, 229, 255, 0.48);
       background: rgba(0, 229, 255, 0.16);
       color: #00e5ff;
       font-family: 'Chakra Petch', sans-serif;
@@ -643,102 +705,6 @@
       transform: scale(1.03);
     }
 
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .avatar-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      overflow: hidden;
-      flex-shrink: 0;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-    }
-
-    .profile-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .profile-name-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .profile-name {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .age-pill {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #f1f5f9;
-      white-space: nowrap;
-    }
-
-    .team-sub {
-      font-size: 0.74rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-
-    .points-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 900;
-      font-size: 0.9rem;
-      color: #ffd60a;
-    }
-
-    .gear-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.11);
-      color: #fff;
-      font-size: 1.05rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-
-    .gear-btn:hover {
-      background: rgba(0, 229, 255, 0.25);
-      border-color: #00e5ff;
-      transform: rotate(35deg);
-    }
-
     /* =====================================================================
        5. LIVE ANIMATED GRAND PRIX CIRCUIT WIDGET
        ===================================================================== */
@@ -751,6 +717,7 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(0, 229, 255, 0.08);
       position: relative;
       overflow: hidden;
+      width: 100%;
     }
 
     .circuit-header {
@@ -797,117 +764,82 @@
     }
 
     /* =====================================================================
-       6. NAVIGATION TABS (DESKTOP + STICKY MOBILE BOTTOM BAR)
+       6. FIXED BOTTOM NAVIGATION BAR (ALWAYS VISIBLE)
        ===================================================================== */
-    .desktop-tabs {
-      display: none;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      background: var(--bg-surface);
-      padding: 6px;
-      border-radius: 18px;
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .desktop-tabs {
-        display: grid;
-      }
-    }
-
-    .tab-btn {
-      height: 44px;
-      border: none;
-      border-radius: 13px;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-      padding: 0 8px;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #ff1e38, #ff5400);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(255, 30, 56, 0.5);
-    }
-
-    .mobile-bottom-nav {
+    .bottom-nav-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 50;
-      background: rgba(7, 11, 20, 0.95);
+      width: 100%;
+      z-index: 90;
+      background: rgba(7, 11, 20, 0.97);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(0, 229, 255, 0.25);
+      border-top: 1.5px solid rgba(0, 229, 255, 0.32);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.75);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3px;
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
     }
 
-    @media (min-width: 768px) {
-      .mobile-bottom-nav {
-        display: none;
-      }
-    }
-
-    .mob-tab-btn {
+    .nav-tab-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
       border-radius: 12px;
       padding: 6px 2px;
-      min-height: 50px;
+      min-height: 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.18s ease;
+      min-width: 0;
     }
 
-    .mob-tab-btn .mob-ico {
-      font-size: 1.15rem;
+    @media (min-width: 768px) {
+      .nav-tab-btn {
+        flex-direction: row;
+        min-height: 46px;
+        font-size: 0.84rem;
+        gap: 7px;
+      }
+    }
+
+    .nav-tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab-btn .nav-ico {
+      font-size: 1.18rem;
       line-height: 1;
     }
 
-    .mob-tab-btn.active {
+    .nav-tab-btn.active {
       background: linear-gradient(135deg, #ff1e38, #ff5400);
       color: #fff;
-      box-shadow: 0 3px 12px rgba(255, 30, 56, 0.5);
+      box-shadow: 0 3px 14px rgba(255, 30, 56, 0.55);
     }
 
     /* =====================================================================
        7. CARDS, GRIDS, BUTTONS & FORM CONTROLS
        ===================================================================== */
     .main-content {
-      padding-bottom: 92px;
-    }
-
-    @media (min-width: 768px) {
-      .main-content {
-        padding-bottom: 36px;
-      }
+      padding-bottom: 106px;
+      width: 100%;
     }
 
     .card {
@@ -918,6 +850,8 @@
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      width: 100%;
+      min-width: 0;
     }
 
     .card-header {
@@ -958,13 +892,14 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
+      width: 100%;
     }
 
     @media (min-width: 840px) {
       .grid-2 {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1184,13 +1119,13 @@
 
     .mood-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 9px;
     }
 
     @media (min-width: 480px) {
       .mood-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1321,7 +1256,7 @@
 
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
     }
 
@@ -1370,8 +1305,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(4, 6, 14, 0.84);
+      z-index: 120;
+      background: rgba(4, 6, 14, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1390,23 +1325,17 @@
       max-height: 90vh;
       overflow-y: auto;
       background: #101729;
-      border: 1.5px solid rgba(0, 229, 255, 0.3);
+      border: 1.5px solid rgba(0, 229, 255, 0.32);
       border-radius: 24px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
       animation: slideInUp 0.24s ease;
     }
 
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-    }
-
-    @media (min-width: 480px) {
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     .team-chip {
@@ -1450,12 +1379,6 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
-    }
-
-    @media (min-width: 768px) {
-      .toast-msg {
-        bottom: 24px;
-      }
     }
 
     .hidden {
@@ -1502,13 +1425,15 @@
             <button type="button" id="lang-btn-en" class="pill-btn" onclick="app.setLang('en')">EN</button>
           </div>
 
-          <!-- Cloud Sync Button -->
-          <button type="button" class="icon-action-btn" onclick="app.openSyncModal()" title="Синхронизация телефонов">
-            <span>☁️</span>
+          <!-- Live Cloud Sync Status Pill -->
+          <button type="button" id="cloud-sync-pill" class="cloud-sync-pill syncing" onclick="app.openSyncModal()" title="Firebase Cloud Sync">
+            <span id="cloud-sync-ico">⏳</span>
+            <span id="cloud-sync-lbl">SYNC</span>
           </button>
         </div>
       </div>
     </div>
+
     <!-- INTERACTIVE FORMULA 1 START LIGHTS GANTRY -->
     <div id="f1-gantry-bar" class="f1-gantry-bar" onclick="app.triggerStartLights()" title="Нажми для старта гонки F1!">
       <div class="gantry-pods" id="gantry-pods">
@@ -1527,8 +1452,8 @@
        ===================================================================== -->
   <main class="container main-content">
     
-    <!-- ALWAYS VISIBLE COCKPIT DECK (CHILD 1, CHILD 2 + TEAM RADIO) -->
-    <section id="profiles-bar" class="profiles-bar" aria-label="Профили пилотов и командное радио"></section>
+    <!-- ALWAYS VISIBLE COCKPIT DECK (BOTH KIDS SIDE-BY-SIDE + TEAM RADIO BELOW) -->
+    <section id="profiles-bar" class="cockpit-deck" aria-label="Профили пилотов и командное радио"></section>
 
     <!-- LIVE ANIMATED FORMULA 1 CIRCUIT WITH BOTH KIDS' RACE CARS -->
     <section class="circuit-card" aria-label="Живая гоночная трасса Гран-при">
@@ -1564,7 +1489,6 @@
             </filter>
           </defs>
 
-          <!-- Decorative Circuit Grid Lines -->
           <line x1="0" y1="65" x2="800" y2="65" stroke="rgba(0,229,255,0.06)" stroke-width="1"/>
           <line x1="0" y1="130" x2="800" y2="130" stroke="rgba(0,229,255,0.06)" stroke-width="1"/>
           <line x1="0" y1="195" x2="800" y2="195" stroke="rgba(0,229,255,0.06)" stroke-width="1"/>
@@ -1601,14 +1525,11 @@
           </g>
           <text x="180" y="186" text-anchor="middle" fill="#ffd60a" font-family="Chakra Petch, sans-serif" font-weight="900" font-size="10">START / FINISH</text>
 
-          <!-- Dynamic F1 Cars Layer (Populated by JS) -->
+          <!-- Dynamic F1 Cars Layer -->
           <g id="gp-cars-layer"></g>
         </svg>
       </div>
     </section>
-
-    <!-- DESKTOP NAVIGATION TABS -->
-    <nav class="desktop-tabs" id="desktop-tabs"></nav>
 
     <!-- DATE PICKER BAR -->
     <div id="date-bar" class="date-bar">
@@ -2077,11 +1998,13 @@
 
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-bottom-nav" id="mobile-tabs"></nav>
+  <!-- FIXED BOTTOM NAVIGATION BAR (ALWAYS VISIBLE) -->
+  <nav class="bottom-nav-bar" aria-label="Навигация">
+    <div class="bottom-nav-inner" id="bottom-nav-inner"></div>
+  </nav>
 
   <!-- =====================================================================
-       MODAL 1: F1 DRIVER PROFILE & LIVERY CUSTOMIZER (NO PHOTO UPLOAD)
+       MODAL 1: F1 DRIVER PROFILE & LIVERY CUSTOMIZER
        ===================================================================== -->
   <div id="modal-profile" class="modal-backdrop">
     <div class="modal-box">
@@ -2090,7 +2013,6 @@
         <button type="button" class="btn btn-ghost btn-sm" onclick="app.closeModal('modal-profile')">✕</button>
       </div>
 
-      <!-- Live Helmet & Livery Preview -->
       <div style="display:flex; align-items:center; gap:14px; padding:12px; border-radius:16px; background:rgba(0,0,0,0.4); border:1px solid rgba(0,229,255,0.28); margin-bottom:14px;">
         <div id="edit-avatar-preview" class="avatar-box" style="width:68px; height:68px;"></div>
         <div style="flex:1; min-width:0;">
@@ -2171,30 +2093,40 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: PHONE-TO-PHONE SYNC
+       MODAL 4: PHONE-TO-PHONE FIREBASE CLOUD SYNC
        ===================================================================== -->
   <div id="modal-sync" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-header">
-        <h3 class="card-title">☁️ <span data-i18n="syncTitle">Синхронизация телефонов (Родитель ↔ Дети)</span></h3>
+        <h3 class="card-title">☁️ <span data-i18n="syncTitle">Облачная синхронизация (Родитель ↔ Дети)</span></h3>
         <button type="button" class="btn btn-ghost btn-sm" onclick="app.closeModal('modal-sync')">✕</button>
       </div>
-      <p class="card-sub" style="margin-bottom:12px;" data-i18n="syncDesc">
-        Подключите Firebase Realtime Database URL для живой синхронизации или передайте код синхронизации между телефонами.
+      <p class="card-sub" style="margin-bottom:10px;" data-i18n="syncDesc">
+        Автоматическая синхронизация через Firebase Realtime Database работает в реальном времени между всеми телефонами.
       </p>
 
-      <label class="field-label">Семейный ID (Family Code)</label>
-      <input type="text" id="sync-family-id" class="input" style="margin-bottom:10px; font-weight:800; color:#ffd60a;" placeholder="CHAMP2026" />
+      <div id="sync-status-banner" style="padding:10px 12px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; font-size:0.8rem; font-weight:800; margin-bottom:12px;">
+        ☁️ LIVE • Подключено к f1-tracker-40ee5
+      </div>
 
-      <label class="field-label">Firebase Realtime Database URL (необязательно)</label>
-      <input type="text" id="sync-firebase-url" class="input" style="margin-bottom:10px;" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+      <label class="field-label">Firebase Realtime Database URL</label>
+      <input type="text" id="sync-firebase-url" class="input" style="margin-bottom:10px; font-size:0.8rem; color:#00e5ff;" placeholder="https://f1-tracker-40ee5-default-rtdb.firebaseio.com" />
 
-      <button type="button" class="btn btn-emerald" style="width:100%; margin-bottom:14px;" onclick="app.saveSyncConfig()">
-        🔗 <span data-i18n="connectSyncBtn">Сохранить и синхронизировать</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <button type="button" class="btn btn-emerald btn-sm" onclick="app.saveSyncConfig()">
+          🔗 <span data-i18n="connectSyncBtn">Сохранить и проверить</span>
+        </button>
+        <button type="button" class="btn btn-indigo btn-sm" onclick="app.forcePullNow()">
+          ⬇️ <span data-i18n="forcePullBtn">Загрузить из облака</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-amber btn-sm" style="width:100%; margin-bottom:14px;" onclick="app.forcePushNow()">
+        ⬆️ <span data-i18n="forcePushBtn">Отправить мои данные в облако</span>
       </button>
 
       <div style="padding-top:12px; border-top:1px solid var(--border-subtle);">
-        <div style="font-size:0.76rem; font-weight:700; margin-bottom:8px;" data-i18n="offlineTransferLbl">Быстрый перенос данных кодом (через мессенджер):</div>
+        <div style="font-size:0.76rem; font-weight:700; margin-bottom:8px;" data-i18n="offlineTransferLbl">Резервный перенос данных кодом (вручную):</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="app.exportSyncCode()">📋 <span data-i18n="copyCodeBtn">Скопировать код</span></button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="app.importSyncCode()">📥 <span data-i18n="pasteCodeBtn">Вставить код</span></button>
@@ -2204,7 +2136,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION JAVASCRIPT (PURE F1 + WEB AUDIO SOUND ENGINE + LIVE TRACK)
+       APPLICATION JAVASCRIPT
        ===================================================================== -->
   <script>
     (function () {
@@ -2342,7 +2274,7 @@
           readSub: 'Записывай прочитанные страницы (+1 очко за каждую страницу)',
           bookNameLbl: 'Название книги',
           addCustomPagesLbl: 'Добавить количество страниц',
-          addPagesBtn: 'Добавить стр.',
+          addPagesBtn: 'Добавить',
           pagesLbl: 'стр',
           resetBtn: 'Сброс',
           reflTitle: 'Итоги дня чемпиона',
@@ -2402,9 +2334,14 @@
           quickTaskTitle: 'Новое задание на день',
           ptsRewardLbl: 'Награда в очках',
           syncTitle: 'Синхронизация телефонов (Родитель ↔ Дети)',
-          syncDesc: 'Подключите Firebase Realtime Database URL для живой синхронизации или передайте код синхронизации между телефонами.',
-          connectSyncBtn: 'Сохранить и синхронизировать',
-          offlineTransferLbl: 'Быстрый перенос данных кодом (через мессенджер):',
+          syncDesc: 'Автоматическая синхронизация через Firebase Realtime Database работает в реальном времени между всеми телефонами.',
+          connectSyncBtn: 'Сохранить и проверить',
+          forcePullBtn: 'Загрузить из облака',
+          forcePushBtn: 'Отправить в облако',
+          syncLiveStatus: '☁️ LIVE • Подключено к базе Firebase',
+          syncBusyStatus: '⏳ SYNC • Обмен данными с облаком...',
+          syncOfflineStatus: '⚠️ OFFLINE • Нет связи или закрыты права Firebase',
+          offlineTransferLbl: 'Резервный перенос данных кодом (вручную):',
           copyCodeBtn: 'Скопировать код',
           pasteCodeBtn: 'Вставить код',
           yearsLbl: 'лет',
@@ -2443,7 +2380,7 @@
           readSub: 'Okunan sayfa sayısını kaydet (her sayfa için +1 puan)',
           bookNameLbl: 'Kitap adı',
           addCustomPagesLbl: 'Sayfa sayısı ekle',
-          addPagesBtn: 'Sayfa Ekle',
+          addPagesBtn: 'Ekle',
           pagesLbl: 'syf',
           resetBtn: 'Sıfırla',
           reflTitle: 'Günün Özeti',
@@ -2503,9 +2440,14 @@
           quickTaskTitle: 'Yeni Günlük Görev',
           ptsRewardLbl: 'Puan ödülü',
           syncTitle: 'Telefon Senkronizasyonu (Ebeveyn ↔ Çocuklar)',
-          syncDesc: 'Çocuk ve ebeveyn telefonları arasında verileri eşitlemek için Firebase URL bağlayın veya senkronizasyon kodunu aktarın.',
-          connectSyncBtn: 'Kaydet ve Eşitle',
-          offlineTransferLbl: 'Mesajlaşma ile hızlı veri aktarımı:',
+          syncDesc: 'Firebase Realtime Database üzerinden tüm telefonlar arasında gerçek zamanlı otomatik eşitleme aktiftir.',
+          connectSyncBtn: 'Kaydet ve Test Et',
+          forcePullBtn: 'Buluttan Yükle',
+          forcePushBtn: 'Buluta Gönder',
+          syncLiveStatus: '☁️ LIVE • Firebase veritabanına bağlı',
+          syncBusyStatus: '⏳ SYNC • Bulut ile eşitleniyor...',
+          syncOfflineStatus: '⚠️ OFFLINE • Bağlantı veya Firebase izin hatası',
+          offlineTransferLbl: 'Yedek manuel kod aktarımı:',
           copyCodeBtn: 'Kodu Kopyala',
           pasteCodeBtn: 'Kodu Yapıştır',
           yearsLbl: 'yaş',
@@ -2544,7 +2486,7 @@
           readSub: 'Log pages read (+1 point per page)',
           bookNameLbl: 'Book title',
           addCustomPagesLbl: 'Add number of pages',
-          addPagesBtn: 'Add Pages',
+          addPagesBtn: 'Add',
           pagesLbl: 'pgs',
           resetBtn: 'Reset',
           reflTitle: 'Champion Daily Wrap-Up',
@@ -2604,9 +2546,14 @@
           quickTaskTitle: 'New Daily Task',
           ptsRewardLbl: 'Points reward',
           syncTitle: 'Phone Sync (Parent ↔ Kids)',
-          syncDesc: 'Connect a Firebase Realtime Database URL for live sync across phones, or share an instant transfer code.',
-          connectSyncBtn: 'Save & Sync',
-          offlineTransferLbl: 'Instant code transfer (via messenger):',
+          syncDesc: 'Automatic real-time synchronization via Firebase Realtime Database is active across all family phones.',
+          connectSyncBtn: 'Save & Test',
+          forcePullBtn: 'Pull from Cloud',
+          forcePushBtn: 'Push to Cloud',
+          syncLiveStatus: '☁️ LIVE • Connected to Firebase Cloud',
+          syncBusyStatus: '⏳ SYNC • Syncing with cloud...',
+          syncOfflineStatus: '⚠️ OFFLINE • Network or Firebase rules error',
+          offlineTransferLbl: 'Backup manual code transfer:',
           copyCodeBtn: 'Copy Code',
           pasteCodeBtn: 'Paste Code',
           yearsLbl: 'y.o.',
@@ -2649,7 +2596,6 @@
               osc.start(now);
               osc.stop(now + 0.065);
             } else if (type === 'startBeep') {
-              // Authentic FIA F1 Start Light Red Lamp Tone
               const osc = ctx.createOscillator();
               const gain = ctx.createGain();
               osc.type = 'square';
@@ -2661,7 +2607,6 @@
               osc.start(now);
               osc.stop(now + 0.17);
             } else if (type === 'radio') {
-              // Authentic F1 Broadcast Team Radio Double-Chirp Beep
               [1320, 1760].forEach((freq, i) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -2675,7 +2620,6 @@
                 osc.stop(now + i * 0.075 + 0.065);
               });
             } else if (type === 'rev') {
-              // F1 V6 Turbo Engine Rev Whoosh
               const osc = ctx.createOscillator();
               const gain = ctx.createGain();
               osc.type = 'sawtooth';
@@ -2689,7 +2633,6 @@
               osc.start(now);
               osc.stop(now + 0.3);
             } else if (type === 'points') {
-              // Crisp Telemetry Star Chime
               [587.33, 880, 1174.66].forEach((freq, idx) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -2703,34 +2646,46 @@
                 osc.stop(now + idx * 0.055 + 0.19);
               });
             } else if (type === 'podium') {
-              // Victory Podium Fanfare Chord
               [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(freq, now + idx * 0.08);
                 gain.gain.setValueAtTime(0.12, now + idx * 0.08);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.42);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.34);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(now + idx * 0.08);
-                osc.stop(now + idx * 0.08 + 0.44);
+                osc.stop(now + idx * 0.08 + 0.35);
               });
             }
-          } catch (e) {
-            // Ignore audio errors on restricted devices
-          }
+          } catch (e) {}
         }
       };
 
+      const DEFAULT_FIREBASE_URL = 'https://f1-tracker-40ee5-default-rtdb.firebaseio.com';
+      const DEVICE_ID = (() => {
+        try {
+          let id = localStorage.getItem('gp_device_id');
+          if (!id) {
+            id = 'dev_' + Math.random().toString(36).slice(2, 10);
+            localStorage.setItem('gp_device_id', id);
+          }
+          return id;
+        } catch (e) {
+          return 'dev_' + Math.random().toString(36).slice(2, 10);
+        }
+      })();
+
       const DEFAULT_STATE = {
+        lastUpdated: 0,
+        deviceId: DEVICE_ID,
         soundOn: true,
         lang: 'ru',
         parentPin: '1234',
         activeChildId: 'child1',
         activeDate: TODAY_ISO,
-        familyId: 'CHAMP2026',
-        firebaseUrl: '',
+        firebaseUrl: DEFAULT_FIREBASE_URL,
         children: [
           { id: 'child1', name: 'Денис', age: 12, number: 16, points: 150, f1Team: 'ferrari' },
           { id: 'child2', name: 'Леон', age: 10, number: 1, points: 125, f1Team: 'redbull' }
@@ -2747,7 +2702,6 @@
             sports: ['basketball'],
             otherSport: '',
             mood: 'super',
-            readMins: 20,
             readPages: 12,
             bookTitle: 'Айртон Сенна: Скорость',
             learned: 'Узнал, как работает DRS и аэродинамика болида F1.',
@@ -2759,7 +2713,6 @@
             sports: ['football', 'agility'],
             otherSport: '',
             mood: 'calm',
-            readMins: 15,
             readPages: 8,
             bookTitle: 'Большая энциклопедия автоспорта',
             learned: 'Выучил 12 новых английских слов.',
@@ -2790,7 +2743,7 @@
         redeemed: []
       };
 
-      const STORAGE_KEY = 'gp_champion_f1_v4';
+      const STORAGE_KEY = 'gp_champion_f1_v5';
 
       const app = {
         state: null,
@@ -2803,6 +2756,33 @@
         tempF1: 'ferrari',
         radioIndex: 0,
         startSeqRunning: false,
+        syncStatus: 'syncing',
+        isWritingCloud: false,
+        isPullingCloud: false,
+        pushTimer: null,
+        pollTimer: null,
+
+        normalizeState(rawObj) {
+          const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const merged = Object.assign({}, base, rawObj || {});
+          if (!Array.isArray(merged.children) || merged.children.length < 2) {
+            merged.children = base.children;
+          } else {
+            merged.children = [
+              Object.assign({}, base.children[0], merged.children[0]),
+              Object.assign({}, base.children[1], merged.children[1])
+            ];
+          }
+          if (!Array.isArray(merged.dailyTasks)) merged.dailyTasks = base.dailyTasks;
+          if (!merged.logs || typeof merged.logs !== 'object') merged.logs = base.logs;
+          if (!Array.isArray(merged.homework)) merged.homework = [];
+          if (!Array.isArray(merged.tests)) merged.tests = [];
+          if (!Array.isArray(merged.calendarEvents)) merged.calendarEvents = [];
+          if (!Array.isArray(merged.rewards)) merged.rewards = base.rewards;
+          if (!Array.isArray(merged.redeemed)) merged.redeemed = [];
+          merged.firebaseUrl = (merged.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+          return merged;
+        },
 
         init() {
           this.state = this.loadState();
@@ -2810,35 +2790,95 @@
           this.applySoundBtn();
           this.applyLang();
           this.renderAll();
-          if (this.state.firebaseUrl) {
-            this.pullFromFirebase();
-          }
+
+          this.pullFromFirebase(true);
+          this.startCloudPolling();
+
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              this.pullFromFirebase(false);
+            }
+          });
         },
 
         loadState() {
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
-              const parsed = JSON.parse(raw);
-              if (parsed && Array.isArray(parsed.children) && parsed.children.length >= 2) {
-                return Object.assign({}, DEFAULT_STATE, parsed);
-              }
+              return this.normalizeState(JSON.parse(raw));
             }
           } catch (e) {
             console.warn('Resetting state:', e);
           }
-          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          return this.normalizeState(null);
         },
 
-        saveState() {
+        saveState(skipCloudPush = false) {
+          if (!skipCloudPush) {
+            this.state.lastUpdated = Date.now();
+            this.state.deviceId = DEVICE_ID;
+          }
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
           } catch (e) {
             console.warn('Save failed:', e);
           }
-          if (this.state.firebaseUrl) {
-            this.pushToFirebase();
+          if (!skipCloudPush && this.state.firebaseUrl) {
+            this.scheduleCloudPush();
           }
+        },
+
+        setSyncStatus(status) {
+          this.syncStatus = status;
+          const pill = document.getElementById('cloud-sync-pill');
+          const ico = document.getElementById('cloud-sync-ico');
+          const lbl = document.getElementById('cloud-sync-lbl');
+          if (pill && ico && lbl) {
+            pill.className = 'cloud-sync-pill' + (status === 'syncing' ? ' syncing' : status === 'offline' ? ' offline' : '');
+            ico.textContent = status === 'live' ? '☁️' : status === 'syncing' ? '⏳' : '⚠️';
+            lbl.textContent = status === 'live' ? 'LIVE' : status === 'syncing' ? 'SYNC' : 'OFFLINE';
+          }
+          const banner = document.getElementById('sync-status-banner');
+          if (banner) {
+            if (status === 'live') {
+              banner.style.background = 'rgba(16,185,129,0.14)';
+              banner.style.borderColor = 'rgba(16,185,129,0.4)';
+              banner.style.color = '#6ee7b7';
+              banner.textContent = this.t('syncLiveStatus');
+            } else if (status === 'syncing') {
+              banner.style.background = 'rgba(255,214,10,0.14)';
+              banner.style.borderColor = 'rgba(255,214,10,0.4)';
+              banner.style.color = '#fde047';
+              banner.textContent = this.t('syncBusyStatus');
+            } else {
+              banner.style.background = 'rgba(255,30,56,0.16)';
+              banner.style.borderColor = 'rgba(255,30,56,0.45)';
+              banner.style.color = '#fca5a5';
+              banner.textContent = this.t('syncOfflineStatus');
+            }
+          }
+        },
+
+        getCloudEndpoint() {
+          const base = (this.state.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+          return `${base}/champion_tracker/state.json`;
+        },
+
+        scheduleCloudPush() {
+          this.setSyncStatus('syncing');
+          clearTimeout(this.pushTimer);
+          this.pushTimer = setTimeout(() => {
+            this.pushToFirebase();
+          }, 300);
+        },
+
+        startCloudPolling() {
+          clearInterval(this.pollTimer);
+          this.pollTimer = setInterval(() => {
+            if (document.visibilityState === 'visible' && !this.isWritingCloud && !this.pushTimer) {
+              this.pullFromFirebase(false);
+            }
+          }, 2500);
         },
 
         sfx(type) {
@@ -2847,7 +2887,7 @@
 
         toggleSound() {
           this.state.soundOn = !(this.state.soundOn !== false);
-          this.saveState();
+          this.saveState(true);
           this.applySoundBtn();
           if (this.state.soundOn) this.sfx('rev');
         },
@@ -2883,7 +2923,6 @@
               sports: [],
               otherSport: '',
               mood: '',
-              readMins: 0,
               readPages: 0,
               bookTitle: '',
               learned: '',
@@ -2891,6 +2930,8 @@
               reflBonus: false
             };
           }
+          if (!Array.isArray(this.state.logs[key].doneTasks)) this.state.logs[key].doneTasks = [];
+          if (!Array.isArray(this.state.logs[key].sports)) this.state.logs[key].sports = [];
           return this.state.logs[key];
         },
 
@@ -2987,7 +3028,7 @@
         setLang(lang) {
           this.sfx('click');
           this.state.lang = lang;
-          this.saveState();
+          this.saveState(true);
           this.applyLang();
           this.renderAll();
         },
@@ -3080,16 +3121,11 @@
             { id: 'parent', ico: '🛡️', desk: 'tabParent', mob: 'mobParent' }
           ];
 
-          document.getElementById('desktop-tabs').innerHTML = tabs.map(tb => `
-            <button type="button" class="tab-btn ${this.currentTab === tb.id ? 'active' : ''}" onclick="app.switchTab('${tb.id}')">
-              <span>${tb.ico}</span><span>${this.t(tb.desk)}</span>
-            </button>
-          `).join('');
-
-          document.getElementById('mobile-tabs').innerHTML = tabs.map(tb => `
-            <button type="button" class="mob-tab-btn ${this.currentTab === tb.id ? 'active' : ''}" onclick="app.switchTab('${tb.id}')">
-              <span class="mob-ico">${tb.ico}</span>
-              <span>${this.t(tb.mob)}</span>
+          const isDesktop = window.innerWidth >= 768;
+          document.getElementById('bottom-nav-inner').innerHTML = tabs.map(tb => `
+            <button type="button" class="nav-tab-btn ${this.currentTab === tb.id ? 'active' : ''}" onclick="app.switchTab('${tb.id}')">
+              <span class="nav-ico">${tb.ico}</span>
+              <span>${this.t(isDesktop ? tb.desk : tb.mob)}</span>
             </button>
           `).join('');
         },
@@ -3103,7 +3139,7 @@
         },
 
         /* =================================================================
-           F1 HELMET SVG & TOP 3 PROFILE CARDS
+           F1 HELMET SVG & COCKPIT DECK (BOTH KIDS + TEAM RADIO BELOW)
            ================================================================= */
         renderHelmetSvg(child) {
           const team = F1_TEAMS.find(tm => tm.id === child.f1Team) || F1_TEAMS[0];
@@ -3121,7 +3157,10 @@
         selectChild(childId) {
           this.sfx('rev');
           this.state.activeChildId = childId;
-          this.saveState();
+          try {
+            localStorage.setItem('gp_local_active_child', childId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+          } catch (e) {}
           if (this.currentTab === 'parent') {
             this.switchTab('trackers');
           } else {
@@ -3143,7 +3182,7 @@
             const selected = !isParentActive && ch.id === this.state.activeChildId;
             return `
               <div class="profile-card ${selected ? 'selected glow-active' : ''}"
-                   style="border-color:${selected ? team.primary : 'rgba(255,255,255,0.14)'}; background:linear-gradient(135deg, ${team.primary}55 0%, rgba(12,18,34,0.96) 75%);"
+                   style="border-color:${selected ? team.primary : 'rgba(255,255,255,0.16)'}; background:linear-gradient(135deg, ${team.primary}55 0%, rgba(12,18,34,0.96) 75%);"
                    onclick="app.selectChild('${ch.id}')">
                 <div class="profile-top-mobile">
                   <div class="avatar-box" style="border-color:${team.secondary}; background:${team.primary};">
@@ -3188,11 +3227,14 @@
             </div>
           `;
 
-          document.getElementById('profiles-bar').innerHTML = kidsHtml + radioHtml;
+          document.getElementById('profiles-bar').innerHTML = `
+            <div class="pilots-row">${kidsHtml}</div>
+            ${radioHtml}
+          `;
         },
 
         /* =================================================================
-           LIVE ANIMATED F1 CIRCUIT RENDERER (POSITIONS BOTH KIDS ON TRACK)
+           LIVE ANIMATED F1 CIRCUIT RENDERER
            ================================================================= */
         renderLiveCircuit() {
           const pathEl = document.getElementById('gp-track-path');
@@ -3206,7 +3248,6 @@
           const racers = this.state.children.map((ch, idx) => {
             const team = F1_TEAMS.find(tm => tm.id === ch.f1Team) || F1_TEAMS[0];
             const metrics = this.getChildDailyMetrics(ch.id, dateIso);
-            // Offset slightly by 18px when both are at 0% so cars never completely hide each other
             const progressRatio = Math.min(0.99, metrics.pct / 100);
             const dist = (progressRatio * totalLen + (metrics.pct === 0 ? idx * 24 : 0)) % totalLen;
             const pt = pathEl.getPointAtLength(dist);
@@ -3215,7 +3256,6 @@
             return { ch, team, metrics, pt, angle, idx };
           });
 
-          // Live Standings Pills
           const sorted = [...racers].sort((a, b) => b.metrics.ptsToday - a.metrics.ptsToday || b.ch.points - a.ch.points);
           standingsEl.innerHTML = sorted.map((r, pos) => `
             <div class="racer-badge" style="background:${r.team.primary}44; border-color:${r.team.secondary}; color:#fff;">
@@ -3225,30 +3265,22 @@
             </div>
           `).join('');
 
-          // Render Animated Top-Down F1 Bolides + Driver Callout Badges on SVG Path
           carsLayer.innerHTML = racers.map(r => {
             const labelOffsetY = r.idx === 0 ? -24 : 32;
             return `
               <g style="transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(${r.pt.x.toFixed(1)}, ${r.pt.y.toFixed(1)})">
-                <!-- Rotating F1 Car Chassis -->
                 <g transform="rotate(${r.angle.toFixed(1)})" filter="url(#neonGlow)">
-                  <!-- Speed Exhaust Trail -->
                   <polygon points="-22,-4 -36,0 -22,4" fill="#00e5ff" opacity="0.85"/>
-                  <!-- Front & Rear Wings -->
                   <rect x="13" y="-9" width="4" height="18" rx="1" fill="${r.team.secondary}"/>
                   <rect x="-18" y="-8" width="4" height="16" rx="1" fill="${r.team.primary}"/>
-                  <!-- 4 Racing Slick Tires -->
                   <rect x="7" y="-11" width="6" height="3.5" rx="1" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
                   <rect x="7" y="7.5" width="6" height="3.5" rx="1" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
                   <rect x="-14" y="-11" width="7" height="3.5" rx="1" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
                   <rect x="-14" y="7.5" width="7" height="3.5" rx="1" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
-                  <!-- Aerodynamic Monocoque Body -->
                   <path d="M -16 -5 L 2 -6 L 15 -2 L 15 2 L 2 6 L -16 5 Z" fill="${r.team.primary}" stroke="#ffffff" stroke-width="1"/>
-                  <!-- Driver Helmet -->
                   <circle cx="-2" cy="0" r="3.2" fill="${r.team.secondary}"/>
                 </g>
 
-                <!-- Upright Floating Telemetry Pill -->
                 <g transform="translate(0, ${labelOffsetY})">
                   <rect x="-38" y="-11" width="76" height="18" rx="6" fill="#070b14" stroke="${r.team.secondary}" stroke-width="1.5"/>
                   <text x="0" y="1" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-weight="900" font-size="10">
@@ -3268,7 +3300,7 @@
           const d = new Date(this.state.activeDate + 'T12:00:00');
           d.setDate(d.getDate() + delta);
           this.state.activeDate = d.toISOString().split('T')[0];
-          this.saveState();
+          this.saveState(true);
           this.renderAll();
         },
 
@@ -3348,6 +3380,7 @@
           } else {
             otherRow.classList.add('hidden');
           }
+
           // 4. Reading (Pages Only)
           const pagesRead = Number(log.readPages) || 0;
           document.getElementById('book-title-input').value = log.bookTitle || '';
@@ -3430,7 +3463,6 @@
           const prevPages = Number(log.readPages) || 0;
           log.readPages = prevPages + count;
 
-          // Award +1 point per page read (+1, +2, +5, +10, or custom count)
           this.awardPoints(child.id, count);
           this.saveState();
           this.renderAll();
@@ -3658,11 +3690,11 @@
         },
 
         /* =================================================================
-           CALENDAR
+           CALENDAR PAGE
            ================================================================= */
         shiftCalMonth(delta) {
           this.sfx('click');
-          this.calMonthDate.setMonth(this.calMonthDate.getMonth() + delta);
+          this.calMonthDate = new Date(this.calMonthDate.getFullYear(), this.calMonthDate.getMonth() + delta, 1);
           this.renderCalendar();
         },
 
@@ -3675,9 +3707,10 @@
         addCalendarEvent() {
           const title = document.getElementById('cal-ev-input').value.trim();
           const type = document.getElementById('cal-ev-type').value;
-          const target = document.getElementById('cal-ev-target').value || 'both';
+          const target = document.getElementById('cal-ev-target').value;
           if (!title) return;
           this.sfx('click');
+
           this.state.calendarEvents.push({
             id: 'ev_' + Date.now(),
             date: this.calSelectedIso,
@@ -3691,15 +3724,14 @@
           this.toast(title, '📅');
         },
 
-        deleteCalEvent(evId) {
+        deleteCalEvent(id) {
           this.sfx('click');
-          this.state.calendarEvents = this.state.calendarEvents.filter(e => e.id !== evId);
+          this.state.calendarEvents = this.state.calendarEvents.filter(e => e.id !== id);
           this.saveState();
           this.renderCalendar();
         },
 
         renderCalendar() {
-          const child = this.getActiveChild();
           const c1 = this.state.children[0];
           const c2 = this.state.children[1];
           document.getElementById('cal-opt-c1').textContent = `🏎️ ${c1.name}`;
@@ -3708,57 +3740,59 @@
           const y = this.calMonthDate.getFullYear();
           const m = this.calMonthDate.getMonth();
           const locale = this.state.lang === 'tr' ? 'tr-TR' : this.state.lang === 'en' ? 'en-US' : 'ru-RU';
-          document.getElementById('cal-month-title').textContent = new Date(y, m, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+          document.getElementById('cal-month-title').textContent =
+            new Date(y, m, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
 
-          let startDay = new Date(y, m, 1).getDay() - 1;
-          if (startDay < 0) startDay = 6;
-          const daysCount = new Date(y, m + 1, 0).getDate();
+          const firstWeekday = (new Date(y, m, 1).getDay() + 6) % 7;
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          let cellsHtml = '';
 
-          let cells = '';
-          for (let i = 0; i < startDay; i++) cells += `<div></div>`;
-          for (let d = 1; d <= daysCount; d++) {
+          for (let i = 0; i < firstWeekday; i++) {
+            cellsHtml += `<div></div>`;
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
             const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const evs = this.state.calendarEvents.filter(e => e.date === iso && (e.target === 'both' || e.target === child.id));
-            const dots = evs.slice(0, 3).map(e => {
-              const col = e.type === 'sport' ? '#ff1e38' : e.type === 'school' ? '#00e5ff' : e.type === 'family' ? '#ffd60a' : '#10b981';
+            const dayEvents = this.state.calendarEvents.filter(e => e.date === iso);
+            const isSel = iso === this.calSelectedIso;
+            const isToday = iso === TODAY_ISO;
+
+            const dots = dayEvents.slice(0, 3).map(ev => {
+              const col = ev.type === 'sport' ? '#ff1e38' : ev.type === 'school' ? '#00e5ff' : ev.type === 'family' ? '#ffd60a' : '#10b981';
               return `<span class="cal-dot" style="background:${col};"></span>`;
             }).join('');
-            cells += `
-              <button type="button" class="cal-cell ${iso === this.calSelectedIso ? 'selected' : ''} ${iso === TODAY_ISO ? 'today' : ''}" onclick="app.selectCalDay('${iso}')">
+
+            cellsHtml += `
+              <div class="cal-cell ${isSel ? 'selected' : ''} ${isToday ? 'today' : ''}" onclick="app.selectCalDay('${iso}')">
                 <span>${d}</span>
                 <div class="cal-dots">${dots}</div>
-              </button>
+              </div>
             `;
           }
-          document.getElementById('cal-days-grid').innerHTML = cells;
+          document.getElementById('cal-days-grid').innerHTML = cellsHtml;
 
           document.getElementById('cal-sel-date-lbl').textContent =
-            new Date(this.calSelectedIso + 'T12:00:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+            new Date(this.calSelectedIso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
-          const dayEvs = this.state.calendarEvents.filter(e => e.date === this.calSelectedIso && (e.target === 'both' || e.target === child.id));
-          const evBox = document.getElementById('cal-events-box');
-          if (!dayEvs.length) {
-            evBox.innerHTML = `<div style="text-align:center; padding:16px; font-size:0.82rem; color:var(--text-muted);">Нет событий на выбранный день</div>`;
-          } else {
-            evBox.innerHTML = dayEvs.map(ev => {
-              const ico = ev.type === 'sport' ? '🏎️' : ev.type === 'school' ? '📚' : ev.type === 'family' ? '🎉' : '⚡';
-              return `
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:13px; background:rgba(10,15,28,0.85); border:1px solid var(--border-subtle); margin-bottom:7px;">
-                  <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                    <span>${ico}</span>
-                    <span style="font-size:0.84rem; font-weight:700;">${this.esc(ev.title)}</span>
+          const selEvents = this.state.calendarEvents.filter(e => e.date === this.calSelectedIso);
+          document.getElementById('cal-events-box').innerHTML = selEvents.length
+            ? selEvents.map(ev => {
+                const badge = ev.target === 'child1' ? c1.name : ev.target === 'child2' ? c2.name : '👨‍👦';
+                const ico = ev.type === 'sport' ? '🏎️' : ev.type === 'school' ? '📚' : ev.type === 'family' ? '🎉' : '⚡';
+                return `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 11px; border-radius:12px; background:rgba(10,15,28,0.8); border:1px solid var(--border-subtle); margin-bottom:7px; font-size:0.82rem;">
+                    <span>${ico} <b>${this.esc(ev.title)}</b> <span class="age-pill" style="margin-left:4px;">${this.esc(badge)}</span></span>
+                    <button type="button" class="btn btn-ghost btn-sm" style="min-height:28px; padding:0 8px;" onclick="app.deleteCalEvent('${ev.id}')">✕</button>
                   </div>
-                  <button type="button" class="btn btn-ghost btn-sm" style="min-height:28px; padding:0 8px;" onclick="app.deleteCalEvent('${ev.id}')">✕</button>
-                </div>
-              `;
-            }).join('');
-          }
+                `;
+              }).join('')
+            : `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:0.82rem;">На этот день событий пока нет.</div>`;
         },
 
         /* =================================================================
            PIT-STOP REWARDS SHOP
            ================================================================= */
-        redeemReward(rwId, el) {
+        redeemReward(rwId) {
           const child = this.getActiveChild();
           const rw = this.state.rewards.find(r => r.id === rwId);
           if (!rw || child.points < rw.cost) return;
@@ -3793,7 +3827,7 @@
                     <div class="font-sport" style="color:#ffd60a; font-weight:900; font-size:0.85rem;">${rw.cost} ⭐</div>
                   </div>
                 </div>
-                <button type="button" class="btn ${ok ? 'btn-amber' : 'btn-ghost'}" style="width:100%; opacity:${ok ? 1 : 0.45};" ${ok ? '' : 'disabled'} onclick="app.redeemReward('${rw.id}', this)">
+                <button type="button" class="btn ${ok ? 'btn-amber' : 'btn-ghost'}" style="width:100%; opacity:${ok ? 1 : 0.45};" ${ok ? '' : 'disabled'} onclick="app.redeemReward('${rw.id}')">
                   ${ok ? this.t('redeemBtn') : this.t('noPtsBtn')}
                 </button>
               </div>
@@ -4042,7 +4076,7 @@
         },
 
         /* =================================================================
-           F1 PROFILE CUSTOMIZER MODAL (NO PHOTO UPLOAD)
+           F1 PROFILE CUSTOMIZER MODAL
            ================================================================= */
         openProfileModal(childId) {
           const child = this.state.children.find(c => c.id === childId);
@@ -4116,51 +4150,126 @@
         },
 
         /* =================================================================
-           SYNC MODAL
+           FIREBASE REALTIME CLOUD SYNC MODAL & LIVE ENGINE
            ================================================================= */
         openSyncModal() {
           this.sfx('click');
-          document.getElementById('sync-family-id').value = this.state.familyId || 'CHAMP2026';
-          document.getElementById('sync-firebase-url').value = this.state.firebaseUrl || '';
+          document.getElementById('sync-firebase-url').value = this.state.firebaseUrl || DEFAULT_FIREBASE_URL;
+          this.setSyncStatus(this.syncStatus);
           document.getElementById('modal-sync').classList.add('open');
         },
 
-        saveSyncConfig() {
+        async saveSyncConfig() {
           this.sfx('click');
-          this.state.familyId = (document.getElementById('sync-family-id').value.trim() || 'CHAMP2026').toUpperCase();
-          this.state.firebaseUrl = document.getElementById('sync-firebase-url').value.trim().replace(/\/+$/, '');
-          this.saveState();
-          this.closeModal('modal-sync');
-          this.toast('Синхронизация сохранена!', '☁️');
-        },
-
-        async pushToFirebase() {
-          if (!this.state.firebaseUrl) return;
-          try {
-            const url = `${this.state.firebaseUrl}/families/${encodeURIComponent(this.state.familyId)}.json`;
-            await fetch(url, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(this.state)
-            });
-          } catch (e) {
-            console.warn('Firebase push skipped:', e);
+          this.state.firebaseUrl = (document.getElementById('sync-firebase-url').value.trim() || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
+          this.saveState(true);
+          const ok = await this.pullFromFirebase(true);
+          if (ok) {
+            this.toast('Firebase LIVE подключен!', '☁️');
+          } else {
+            this.toast('Проверьте правила доступа в Firebase', '⚠️');
           }
         },
 
-        async pullFromFirebase() {
-          if (!this.state.firebaseUrl) return;
+        async forcePushNow() {
+          this.sfx('click');
+          clearTimeout(this.pushTimer);
+          this.pushTimer = null;
+          this.state.lastUpdated = Date.now();
+          this.state.deviceId = DEVICE_ID;
+          const ok = await this.pushToFirebase();
+          if (ok) this.toast('Отправлено в облако!', '⬆️');
+        },
+
+        async forcePullNow() {
+          this.sfx('click');
+          const ok = await this.pullFromFirebase(true);
+          if (ok) this.toast('Загружено из облака!', '⬇️');
+        },
+
+        async pushToFirebase() {
+          this.pushTimer = null;
+          if (!this.state.firebaseUrl) return false;
+          this.isWritingCloud = true;
+          this.setSyncStatus('syncing');
           try {
-            const url = `${this.state.firebaseUrl}/families/${encodeURIComponent(this.state.familyId)}.json`;
-            const res = await fetch(url);
-            const remote = await res.json();
-            if (remote && Array.isArray(remote.children)) {
-              this.state = Object.assign({}, this.state, remote);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-              this.renderAll();
-            }
+            const payload = Object.assign({}, this.state, {
+              lastUpdated: this.state.lastUpdated || Date.now(),
+              deviceId: DEVICE_ID
+            });
+            const res = await fetch(this.getCloudEndpoint(), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            this.setSyncStatus('live');
+            return true;
           } catch (e) {
-            console.warn('Firebase pull skipped:', e);
+            console.warn('Firebase push error:', e);
+            this.setSyncStatus('offline');
+            return false;
+          } finally {
+            this.isWritingCloud = false;
+          }
+        },
+
+        async pullFromFirebase(isInitialOrManual = false) {
+          if (!this.state.firebaseUrl || this.isPullingCloud || this.isWritingCloud) return false;
+          this.isPullingCloud = true;
+          if (isInitialOrManual) this.setSyncStatus('syncing');
+
+          try {
+            const res = await fetch(this.getCloudEndpoint(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const remote = await res.json();
+
+            if (!remote || !Array.isArray(remote.children) || remote.children.length < 2) {
+              this.isPullingCloud = false;
+              return await this.pushToFirebase();
+            }
+
+            const localTs = Number(this.state.lastUpdated) || 0;
+            const remoteTs = Number(remote.lastUpdated) || 0;
+
+            if (remoteTs > localTs || (isInitialOrManual && localTs === 0)) {
+              const preferredChild = localStorage.getItem('gp_local_active_child') || this.state.activeChildId;
+              const preferredLang = this.state.lang;
+              const preferredSound = this.state.soundOn;
+              const preferredDate = this.state.activeDate;
+              const currentUrl = this.state.firebaseUrl;
+
+              this.state = this.normalizeState(Object.assign({}, remote, {
+                firebaseUrl: currentUrl,
+                lang: preferredLang,
+                soundOn: preferredSound,
+                activeDate: preferredDate,
+                activeChildId: remote.children.some(c => c.id === preferredChild) ? preferredChild : remote.children[0].id
+              }));
+
+              this.saveState(true);
+
+              const activeTag = document.activeElement ? document.activeElement.tagName : '';
+              const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+              if (!isTyping) {
+                this.renderAll();
+              } else {
+                this.renderProfilesBar();
+                this.renderLiveCircuit();
+              }
+            } else if (localTs > remoteTs && isInitialOrManual) {
+              this.isPullingCloud = false;
+              return await this.pushToFirebase();
+            }
+
+            this.setSyncStatus('live');
+            return true;
+          } catch (e) {
+            console.warn('Firebase pull error:', e);
+            this.setSyncStatus('offline');
+            return false;
+          } finally {
+            this.isPullingCloud = false;
           }
         },
 
@@ -4182,7 +4291,7 @@
           try {
             const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
             if (parsed && Array.isArray(parsed.children)) {
-              this.state = Object.assign({}, DEFAULT_STATE, parsed);
+              this.state = this.normalizeState(parsed);
               this.saveState();
               this.applySoundBtn();
               this.applyLang();
@@ -4211,6 +4320,10 @@
       };
 
       window.app = app;
+      window.addEventListener('resize', () => {
+        if (window.app && window.app.state) window.app.renderNavTabs();
+      });
+
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => app.init());
       } else {
